@@ -8,256 +8,504 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@property --c1{syntax:'<color>';inherits:true;initial-value:#4a121a}
-@property --c2{syntax:'<color>';inherits:true;initial-value:#0d080a}
 :root{
-  color-scheme:dark;
-  --c1:#4a121a;
-  --c2:#0d080a;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-  transition:--c1 .8s,--c2 .8s;
+  color-scheme: light;
+  --bg-main: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --btn-red: #e11d48;
+  --btn-red-hover: #be123c;
+  box-sizing: border-box;
 }
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+html{scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:inherit;margin:0;padding:0;font-family:'Hind Siliguri',system-ui,sans-serif}
-body{color:#fff;min-height:100vh;background:#060507;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 25%,var(--c1),var(--c2) 120%)}
+body{color:var(--text-main);min-height:100vh;background:var(--bg-main);overflow-x:hidden}
 button,a{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-decoration:none}
-:focus-visible{outline:2px solid #fff;outline-offset:2px}
+:focus-visible{outline:2px solid var(--btn-red);outline-offset:2px}
 
-.page{max-width:1400px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:18px}
-.glass{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(0,0,0,.35));border:1px solid rgba(255,255,255,.16);border-radius:28px;backdrop-filter:blur(20px);box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.2)}
-
-/* হিরো এরিয়া */
-.hero{position:relative;padding:22px clamp(16px,4vw,56px) 24px;display:grid;grid-template-rows:auto 1fr auto;gap:14px}
-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;position:relative;z-index:20;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.14)}
-
-/* শুধু GLOWLIO নামসহ লোগো */
-.glowlio-text{
-  font-family:system-ui, -apple-system, sans-serif;
-  font-weight:900;
-  font-size:26px;
-  letter-spacing:3px;
-  color:#f7e8db;
-  text-transform:uppercase;
-  text-shadow:0 2px 10px rgba(0,0,0,0.5);
-  display:inline-block;
+.app-container{max-width:1420px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:18px}
+.white-card{
+  background:var(--card-bg);
+  border:1px solid var(--border-color);
+  border-radius:22px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.02);
 }
 
-.nav-pill{display:flex;gap:4px;background:rgba(0,0,0,.35);padding:6px;border-radius:26px}
-.nav-pill button{padding:7px 16px;border-radius:20px;font-size:14px;opacity:.85;white-space:nowrap;transition:.2s}
-.nav-pill button.on{background:#fff;color:#111;opacity:1;font-weight:700}
-.icons{display:flex;gap:10px;justify-content:flex-end}
-.ic{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;position:relative;font-size:17px;transition:.25s}
-.ic:hover{background:#fff;color:#000}
-.badge{position:absolute;top:-4px;right:-4px;background:#25d366;color:#04210f;border-radius:50%;min-width:20px;height:20px;display:grid;place-items:center;font-size:11px;font-weight:700}
+/* ওজেরিও ইন্সপায়ার্ড প্রিমিয়াম হেডার */
+.top-header-box{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:16px clamp(14px, 3vw, 28px);
+}
+.header-row-1{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:relative;
+}
+.header-menu-btn{font-size:24px;color:var(--text-main);cursor:pointer}
 
-.search{position:absolute;right:0;top:60px;width:min(340px,100%);display:none;z-index:40}.search.on{display:block}
-.search input{width:100%;background:rgba(10,14,20,.95);border:1px solid rgba(255,255,255,.3);border-radius:30px;padding:11px 18px;color:#fff;font-size:15px;outline:none}
-.drop{position:absolute;top:50px;left:0;right:0;background:#fff;border-radius:14px;list-style:none;max-height:240px;overflow:auto;box-shadow:0 15px 30px #0008;display:none;z-index:50}
-.drop li{padding:12px 16px;color:#222;font-size:14px;cursor:pointer;border-bottom:1px solid #eee}.drop li:hover{background:#f1f5f9;color:#e84118}
+/* মাঝখানে আসল GLOWLIO মুন লোগো */
+.header-logo-center{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  cursor:pointer;
+}
+.glowlio-real-logo-img{
+  height:44px;
+  max-width:180px;
+  object-fit:contain;
+}
 
-/* মেইন স্টেজ */
-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,36vw) minmax(0,1fr);align-items:center;gap:24px;min-height:0}
-.left{display:flex;flex-direction:column;gap:15px;max-width:440px}
-.catl{font-size:13px;letter-spacing:1px;opacity:.85;text-transform:uppercase;color:#f7e8db}
-h1{font-size:clamp(26px,3.2vw,40px);line-height:1.25;font-weight:700;text-shadow:0 4px 15px rgba(0,0,0,.4)}
+.header-right-icons{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.ic{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:#f1f5f9;
+  border:1px solid var(--border-color);
+  display:grid;
+  place-items:center;
+  position:relative;
+  font-size:17px;
+  transition:.2s;
+  color:var(--text-main);
+}
+.ic:hover{background:var(--text-main);color:#fff}
+.badge{
+  position:absolute;
+  top:-4px;
+  right:-4px;
+  background:var(--btn-red);
+  color:#fff;
+  border-radius:50%;
+  min-width:20px;
+  height:20px;
+  display:grid;
+  place-items:center;
+  font-size:11px;
+  font-weight:700;
+}
 
-.mid{display:flex;flex-direction:column;gap:14px;align-items:center;min-width:0}
-.stage{position:relative;display:grid;place-items:center;width:100%;height:clamp(300px,46vh,410px);user-select:none;-webkit-user-select:none}
-.vis{width:min(260px,78%);height:78%;margin-bottom:16px;filter:drop-shadow(0 25px 30px rgba(0,0,0,.7));animation:float 5s ease-in-out infinite}
-.vis img{width:100%;height:100%;object-fit:contain;pointer-events:none}
-.shadow{position:absolute;bottom:6%;width:48%;height:22px;background:radial-gradient(ellipse,rgba(0,0,0,.85) 0%,transparent 72%);border-radius:50%;animation:sh 5s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0px)}50%{transform:translateY(-16px)}}
-@keyframes sh{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(.8);opacity:.45}}
+/* ওজেরিও স্টাইল সার্চ বার */
+.search-wrapper-ogerio{
+  position:relative;
+  width:100%;
+}
+.search-bar-ogerio{
+  display:flex;
+  align-items:center;
+  background:#f1f5f9;
+  border:1px solid #cbd5e1;
+  border-radius:30px;
+  padding:4px 6px 4px 18px;
+  gap:10px;
+}
+.search-bar-ogerio input{
+  flex:1;
+  border:none;
+  background:transparent;
+  font-size:15px;
+  color:var(--text-main);
+  outline:none;
+  padding:8px 0;
+}
+.search-cam-icon{font-size:19px;color:#94a3b8;cursor:pointer}
+.search-submit-btn{
+  background:#0f172a;
+  color:#fff;
+  padding:8px 20px;
+  border-radius:24px;
+  font-size:14px;
+  font-weight:600;
+}
+.drop{
+  position:absolute;
+  top:54px;
+  left:0;
+  right:0;
+  background:#fff;
+  border-radius:16px;
+  list-style:none;
+  max-height:260px;
+  overflow:auto;
+  box-shadow:0 15px 35px rgba(0,0,0,0.12);
+  display:none;
+  z-index:100;
+  border:1px solid var(--border-color);
+}
+.drop li{padding:12px 18px;color:var(--text-main);font-size:14px;cursor:pointer;border-bottom:1px solid #f1f5f9}
+.drop li:hover{background:#f8fafc;color:var(--btn-red)}
 
-/* ছবির নিচে প্রোডাক্ট পরিবর্তনের বাটন ও কাউন্টার কন্ট্রোল */
-.product-nav-strip{
+/* ন্যাভবার পিলস */
+.nav-pill-row{
+  display:flex;
+  gap:6px;
+  background:#f1f5f9;
+  padding:5px;
+  border-radius:26px;
+  overflow-x:auto;
+  margin-top:4px;
+}
+.nav-pill-row button{
+  padding:7px 18px;
+  border-radius:20px;
+  font-size:14px;
+  color:var(--text-muted);
+  white-space:nowrap;
+  transition:.2s;
+  font-weight:500;
+}
+.nav-pill-row button.on{
+  background:#ffffff;
+  color:var(--text-main);
+  box-shadow:0 2px 8px rgba(0,0,0,0.06);
+  font-weight:700;
+}
+
+/* ======================================================== */
+/* পেজ সুইচিং কনটেইনার (আলাদা আলাদা পেজ) */
+/* ======================================================== */
+.page-view{display:none;animation:fadeIn .25s ease-in-out}
+.page-view.active{display:flex;flex-direction:column;gap:20px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* পেজ ১: হোম পেজ স্লাইডার ব্যানার */
+.banner-slider-box{
+  position:relative;
+  height:240px;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 8px 25px rgba(0,0,0,0.06);
+}
+.slide-item{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:30px clamp(20px, 4vw, 55px);
+  color:#fff;
+  opacity:0;
+  transition:opacity 0.8s ease-in-out;
+}
+.slide-item.active{opacity:1;z-index:2}
+.slide-1{background:linear-gradient(135deg, #0984e3 0%, #00cec9 100%)}
+.slide-2{background:linear-gradient(135deg, #d63031 0%, #e17055 100%)}
+.slide-3{background:linear-gradient(135deg, #2d3436 0%, #636e72 100%)}
+.slide-content h2{font-size:clamp(22px, 3.5vw, 34px);font-weight:700;line-height:1.25}
+.slide-content p{color:#f5f6fa;font-size:14.5px;margin-top:6px}
+.slide-badge{background:#fff;color:#111;font-weight:700;padding:4px 12px;border-radius:14px;font-size:12px;display:inline-block;margin-bottom:8px}
+.slide-poster{width:min(30vw,210px);height:170px;object-fit:contain;border-radius:14px}
+.slide-cta{display:inline-block;margin-top:10px;background:#fff;color:#0f172a;padding:8px 18px;border-radius:22px;font-weight:700}
+
+/* ওজেরিও গোল ক্যাটাগরি গ্রিড */
+.category-section-ogerio{
+  padding:22px clamp(16px, 3vw, 32px);
+}
+.cat-sec-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+.cat-sec-header h3{font-size:19px;font-weight:700}
+.explore-all-link{color:#0984e3;font-size:14px;font-weight:600}
+.circle-cat-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(90px, 1fr));
+  gap:16px;
+  text-align:center;
+}
+.circle-cat-item{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  transition:.2s;
+}
+.circle-cat-item:hover{transform:translateY(-3px)}
+.circle-thumb{
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  background:#f8fafc;
+  border:2px solid #e2e8f0;
+  display:grid;
+  place-items:center;
+  font-size:30px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.03);
+  overflow:hidden;
+}
+.circle-thumb img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.circle-cat-item span{font-size:13px;font-weight:600;color:var(--text-main)}
+
+/* হোম পেজ প্রোডাক্ট গ্রিড */
+.home-grid-sec{padding:26px clamp(14px, 3vw, 32px)}
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));
+  gap:20px;
+  margin-top:16px;
+}
+.pc{
+  position:relative;
+  background:#ffffff;
+  border:1px solid var(--border-color);
+  border-radius:20px;
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  transition:.25s;
+}
+.pc:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,0.06);border-color:#cbd5e1}
+.discount-tag{
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:var(--btn-red);
+  color:#fff;
+  font-size:11.5px;
+  font-weight:700;
+  padding:3px 8px;
+  border-radius:8px;
+  z-index:2;
+}
+.pi{height:180px;border-radius:14px;background:#f8fafc;padding:12px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pi img{max-height:100%;max-width:100%;object-fit:contain}
+.pc h4{font-size:14.5px;line-height:1.4;font-weight:600;min-height:40px;color:var(--text-main);cursor:pointer}
+.pp{display:flex;gap:8px;align-items:baseline}
+.pp b{font-size:19px;color:var(--text-main)}
+.pp s{color:#94a3b8;font-size:13px}
+
+.card-dual-actions{
+  display:flex;
+  gap:8px;
+  margin-top:auto;
+}
+.btn-red-order{
+  flex:1.2;
+  background:var(--btn-red);
+  color:#fff;
+  text-align:center;
+  padding:10px 4px;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:700;
+  transition:.2s;
+  display:block;
+}
+.btn-red-order:hover{background:var(--btn-red-hover)}
+.btn-red-cart{
+  flex:1;
+  background:#fff;
+  color:var(--btn-red);
+  border:1.5px solid var(--btn-red);
+  text-align:center;
+  padding:9px 4px;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:700;
+  transition:.2s;
+}
+.btn-red-cart:hover{background:#fff1f2}
+
+/* ======================================================== */
+/* পেজ ২: আপনার নির্দেশ অনুযায়ী সম্পূর্ণ আলাদা “অর্ডার পেজ” */
+/* ======================================================== */
+.order-page-top-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 20px;
+}
+.back-btn{
+  background:#f1f5f9;
+  border:1px solid var(--border-color);
+  padding:8px 18px;
+  border-radius:20px;
+  font-size:14px;
+  font-weight:700;
+  color:var(--text-main);
+  transition:.2s;
+}
+.back-btn:hover{background:var(--text-main);color:#fff}
+
+.dedicated-order-layout{
+  display:grid;
+  grid-template-columns:1fr 1.15fr;
+  gap:40px;
+  padding:35px clamp(16px, 4vw, 45px);
+}
+.order-img-box{
+  background:#f8fafc;
+  border:1px solid var(--border-color);
+  border-radius:22px;
+  padding:30px;
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:16px;
-  background:rgba(0,0,0,.35);
-  border:1px solid rgba(255,255,255,.18);
-  padding:6px 18px;
-  border-radius:30px;
-  backdrop-filter:blur(8px);
-  margin-top:2px;
+  height:380px;
 }
-.nav-action-btn{
-  width:36px;
-  height:36px;
+.order-img-box img{max-height:100%;max-width:100%;object-fit:contain}
+
+.order-info-col{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.order-info-col h1{font-size:26px;font-weight:700}
+.order-price-row{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+}
+.order-price-row .now{font-size:34px;font-weight:700;color:var(--text-main)}
+.order-price-row .old{font-size:20px;text-decoration:line-through;color:#94a3b8}
+
+/* পাশাপাশি দুটি লাল বাটন: এখনই অর্ডার করুন ও কার্টে যোগ করুন */
+.order-actions-row{
+  display:flex;
+  gap:12px;
+  margin:4px 0 8px;
+}
+.btn-order-now-red{
+  flex:1.4;
+  background:var(--btn-red);
+  color:#fff;
+  padding:15px;
+  border-radius:24px;
+  font-size:16px;
+  font-weight:700;
+  text-align:center;
+  box-shadow:0 8px 20px rgba(225,29,72,0.25);
+  transition:.2s;
+}
+.btn-order-now-red:hover{background:var(--btn-red-hover)}
+.btn-add-cart-red{
+  flex:1;
+  background:#fff;
+  color:var(--btn-red);
+  border:2px solid var(--btn-red);
+  padding:14px;
+  border-radius:24px;
+  font-size:15px;
+  font-weight:700;
+  text-align:center;
+  transition:.2s;
+}
+.btn-add-cart-red:hover{background:#fff1f2}
+
+.order-desc-box{
+  background:#f8fafc;
+  border:1px solid var(--border-color);
+  border-radius:16px;
+  padding:18px;
+  font-size:14.5px;
+  line-height:1.75;
+  color:var(--text-muted);
+}
+.order-desc-box h4{color:var(--text-main);font-size:15px;font-weight:700;margin-bottom:6px}
+
+/* ডেসক্রিপশনের নিচে কাস্টমার রিভিউ ও মতামত */
+.reviews-section{padding:26px clamp(16px, 4vw, 40px);display:flex;flex-direction:column;gap:16px}
+.reviews-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border-color);padding-bottom:12px}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:16px}
+.rev-card{background:#f8fafc;border:1px solid var(--border-color);border-radius:16px;padding:16px}
+.rev-user{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+.rev-stars{color:#f59e0b;font-size:13px}
+.rev-text{font-size:13.5px;color:var(--text-muted);margin-top:6px;line-height:1.5}
+
+/* সবার নিচে বাকি সব প্রোডাক্টের রিকমেন্ডেশন */
+.more-products-sec{padding:26px clamp(16px, 4vw, 40px)}
+
+/* ======================================================== */
+/* পেজ ৩: নতুন ব্লগ পেজ (#blog) */
+/* ======================================================== */
+.blog-page-box{padding:30px clamp(16px, 4vw, 40px)}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));gap:24px;margin-top:20px}
+.blog-card{
+  background:#f8fafc;
+  border:1px solid var(--border-color);
+  border-radius:18px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.blog-card-img{height:180px;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-size:45px}
+.blog-card-body{padding:20px;display:flex;flex-direction:column;gap:8px}
+.blog-tag{color:var(--btn-red);font-size:12.5px;font-weight:700}
+.blog-card h3{font-size:18px;font-weight:700;line-height:1.35}
+.blog-card p{font-size:13.5px;color:var(--text-muted);line-height:1.6}
+
+/* ======================================================== */
+/* পেজ ৪: আমাদের সম্পর্কে, কান্দিরপাড় আউটলেট ও সোশ্যাল মিডিয়া */
+/* ======================================================== */
+.about-page-box{padding:35px clamp(18px, 4vw, 50px);display:flex;flex-direction:column;gap:20px}
+.social-buttons-box{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin-top:14px;
+}
+.soc-icon-btn{
+  width:48px;
+  height:48px;
   border-radius:50%;
-  background:rgba(255,255,255,.15);
-  font-size:14px;
-  display:grid;
-  place-items:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#fff;
+  border:1px solid var(--border-color);
+  box-shadow:0 3px 8px rgba(0,0,0,0.06);
   transition:.25s;
 }
-.nav-action-btn:hover{background:#fff;color:#000}
-.cnt-display{font-size:13.5px;font-weight:600;letter-spacing:1px;color:#f7e8db;min-width:45px;text-align:center}
-
-.btns{display:flex;gap:12px;width:100%;flex-wrap:wrap;justify-content:center;margin-top:4px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:30px;font-weight:700;font-size:15px;transition:.25s;flex:1 1 140px}
-.btn-primary{background:#fff;color:#161616;box-shadow:0 12px 28px rgba(0,0,0,.35)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(0,0,0,.45)}
-.btn-ghost{border:1.5px solid rgba(255,255,255,.8);background:rgba(255,255,255,.1)}
-.btn-ghost:hover{background:#fff;color:#161616}
-
-.right{justify-self:end;display:flex;flex-direction:column;gap:14px;max-width:380px;text-align:left}
-.right .desc{font-size:15px;line-height:1.7;color:#ffffffdd;overflow-wrap:anywhere}
-.pbox{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
-.price{font-size:clamp(36px,4.5vw,52px);font-weight:700;line-height:1.1}
-.old{font-size:clamp(20px,2.6vw,28px);text-decoration:line-through;opacity:.7}
-.save{background:#25d366;color:#04210f;font-weight:700;font-size:13px;padding:3px 12px;border-radius:20px}
-.specs{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:6px 0 0}
-.specs div{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:8px 18px;font-size:14px;display:flex;gap:8px}
+.soc-icon-btn:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,0.12)}
+.soc-icon-btn img{width:30px;height:30px;object-fit:contain}
 
 /* ======================================================== */
-/* মাঝখানের কমেন্ট ও রিভিউ সেকশন */
+/* পেজ ৫: অর্ডার ট্র্যাকিং পেজ */
 /* ======================================================== */
-.review-panel{
-  padding:20px clamp(16px,4vw,36px);
-  display:flex;
-  flex-direction:column;
-  gap:16px;
-}
-.review-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:10px;
-  border-bottom:1px solid rgba(255,255,255,.12);
-  padding-bottom:12px;
-}
-.review-header h3{font-size:18px;display:flex;align-items:center;gap:8px}
-.rating-pill{background:#f39c12;color:#111;font-weight:700;padding:3px 10px;border-radius:14px;font-size:13px}
-.btn-write-review{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:6px 16px;border-radius:20px;font-size:13px;transition:.2s}
-.btn-write-review:hover{background:#fff;color:#111}
-
-.review-slider-track{
-  display:flex;
-  gap:14px;
-  overflow-x:auto;
-  padding-bottom:6px;
-  scroll-snap-type:x mandatory;
-}
-.review-slider-track::-webkit-scrollbar{height:4px}
-.review-slider-track::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.25);border-radius:10px}
-
-.review-card{
-  flex:0 0 min(320px, 85%);
-  background:rgba(0,0,0,.35);
-  border:1px solid rgba(255,255,255,.1);
-  border-radius:18px;
-  padding:14px 16px;
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-  scroll-snap-align:start;
-}
-.review-user{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;color:#f7e8db}
-.review-stars{color:#f1c40f;font-size:12px}
-.review-comment{font-size:13px;line-height:1.5;color:#ddd;margin-top:2px}
-
-.review-form-box{
-  background:rgba(0,0,0,.45);
-  border:1px solid rgba(255,255,255,.15);
-  border-radius:18px;
-  padding:16px;
-  display:none;
-  margin-top:4px;
-}
-.review-form-box.open{display:block}
-
-/* শপ গ্রিড সেকশন */
-.shop{padding:34px clamp(16px,4vw,46px)}
-.shop-h{text-align:center;margin-bottom:20px}.shop-h h2{font-size:clamp(24px,3vw,34px)}.shop-h p{color:#ffffffc0;font-size:14px;margin-top:6px}
-.cats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
-.cats button{padding:9px 20px;border-radius:24px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15);font-size:14px;font-weight:600;transition:.25s}.cats button.on{background:#fff;color:#111;border-color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
-.pc{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:.3s}
-.pc:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.45);box-shadow:0 15px 30px rgba(0,0,0,.3)}
-.pc.on{box-shadow:0 0 0 2px #fff}
-.pi{height:190px;border-radius:16px;background:radial-gradient(circle at 50% 40%,var(--a),var(--b));padding:12px;display:flex;align-items:center;justify-content:center}
-.pi img{max-height:100%;max-width:100%;object-fit:contain}
-.pc h3{font-size:15.5px;line-height:1.4;font-weight:600;min-height:44px}
-.pp{display:flex;gap:8px;align-items:baseline}.pp b{font-size:20px}.pp s{opacity:.6;font-size:14px}
-.pb{display:flex;gap:8px;margin-top:auto}
-.pb .v{flex:1;background:#fff;color:#111;border-radius:24px;padding:10px;font-size:14px;font-weight:700}
-.pb .q{width:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);font-size:18px}
+.track-page-box{padding:35px clamp(20px, 4vw, 50px);max-width:640px;margin:0 auto;width:100%}
 
 /* ======================================================== */
-/* রেফারেন্স অনুযায়ী মেগা ফুটার */
+/* অর্ডার পপ-আপ মডাল (+ / - কোয়ান্টিটি সহ) */
 /* ======================================================== */
-.trust-strip{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
-  gap:20px;
-  padding:24px clamp(18px,4vw,40px);
-  border-bottom:1px solid rgba(255,255,255,.12);
-}
-.trust-item{display:flex;align-items:center;gap:14px}
-.trust-item .icon{font-size:28px}
-.trust-item h4{font-size:15px;font-weight:700;color:#fff}
-.trust-item p{font-size:13px;color:#bbb;margin-top:2px}
-
-.site-footer{
-  background:#090b0e;
-  border-top:1px solid rgba(255,255,255,.12);
-  padding:45px clamp(20px,5vw,70px) 25px;
-  color:#a4b0be;
-  font-size:13.5px;
-}
-.footer-grid{
-  display:grid;
-  grid-template-columns:1.3fr 1fr 1fr 1fr 1.2fr;
-  gap:35px;
-  margin-bottom:40px;
-}
-.footer-col h4{color:#fff;font-size:16px;font-weight:700;margin-bottom:16px}
-.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
-.footer-col ul li a:hover{color:#fff;text-decoration:underline}
-.footer-brand p{line-height:1.7;margin:12px 0 16px;font-size:13px}
-.contact-line{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:#fff;font-weight:600}
-.store-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px;margin-bottom:12px}
-.store-box strong{color:#fff;display:block;margin-bottom:4px}
-.footer-bottom{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
-  padding-top:20px;
-  border-top:1px solid rgba(255,255,255,.08);
-  font-size:12.5px;
-}
-
-/* মডাল ও কাউন্টার */
-.mask{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(10px);z-index:100;display:none;place-items:center;padding:16px}
+.mask{position:fixed;inset:0;background:rgba(15,23,42,0.65);backdrop-filter:blur(6px);z-index:200;display:none;place-items:center;padding:16px}
 .mask.on{display:grid}
-.box{background:#fff;color:#222;width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:24px;padding:26px}
-.mh{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:12px;margin-bottom:14px}
-.mh h3{font-size:20px}.x{font-size:28px;color:#777;line-height:1}
+.box{background:#ffffff;color:var(--text-main);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:24px;padding:26px;box-shadow:0 20px 40px rgba(0,0,0,0.15)}
+.mh{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border-color);padding-bottom:12px;margin-bottom:14px}
+.mh h3{font-size:20px;color:var(--text-main)}.x{font-size:28px;color:#94a3b8;line-height:1;cursor:pointer}
 
 .order-product-strip{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  background:#f8f9fa;
+  background:#f8fafc;
   padding:12px 14px;
-  border-radius:12px;
+  border-radius:14px;
   margin-bottom:14px;
-  border:1px solid #e9ecef;
+  border:1px solid var(--border-color);
 }
 .order-counter-btn{
   display:flex;
   align-items:center;
   gap:10px;
-  background:#fff;
-  border:1px solid #ced4da;
+  background:#ffffff;
+  border:1px solid var(--border-color);
   border-radius:20px;
   padding:4px 10px;
 }
@@ -265,656 +513,385 @@ h1{font-size:clamp(26px,3.2vw,40px);line-height:1.25;font-weight:700;text-shadow
   width:26px;
   height:26px;
   border-radius:50%;
-  background:#f1f2f6;
+  background:#f1f5f9;
   font-weight:bold;
   font-size:15px;
   display:grid;
   place-items:center;
 }
-.order-counter-btn button:hover{background:#dfe4ea}
 
-.sum{background:#f5f7fa;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px}
-.sum div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
-.sum .tot{border-top:1px dashed #ccc;margin-top:6px;padding-top:8px;font-weight:700;font-size:16px;color:#111}
-.row{margin-bottom:12px}
-.row label{display:block;font-size:13px;font-weight:600;color:#444;margin-bottom:4px}
-.row input,.row select,.row textarea{width:100%;padding:11px 14px;border:1px solid #d5d9e0;border-radius:10px;font-size:14.5px;color:#222;background:#fff;outline:none}
+.sum{background:#f8fafc;border-radius:14px;padding:14px;font-size:14px;margin-bottom:14px;border:1px solid var(--border-color)}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;color:var(--text-muted)}
+.sum .tot{border-top:1px dashed #cbd5e1;margin-top:6px;padding-top:8px;font-weight:700;font-size:16px;color:var(--text-main)}
+
+.row{margin-bottom:11px}
+.row label{display:block;font-size:13px;font-weight:600;color:var(--text-main);margin-bottom:4px}
+.row input,.row select,.row textarea{width:100%;padding:10px 14px;border:1px solid var(--border-color);border-radius:10px;font-size:14px;outline:none;background:#fff}
+.row input:focus,.row select:focus,.row textarea:focus{border-color:var(--btn-red)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ok{width:100%;background:#2ed573;color:#fff;border:none;padding:14px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
-.ok:hover{background:#26af5f}
-
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:#111;color:#fff;padding:12px 24px;border-radius:30px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:200;border:1px solid rgba(255,255,255,.2)}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.fade{transition:opacity .25s,transform .25s}.fade.hide{opacity:0;transform:translateY(-8px)}
-
-/* মোবাইল রেসপন্সিভ */
-@media(max-width:980px){
-  .footer-grid{grid-template-columns:1fr 1fr;gap:25px}
+.btn-submit-final{
+  width:100%;
+  background:var(--btn-red);
+  color:#fff;
+  padding:14px;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:700;
+  transition:.2s;
+  box-shadow:0 8px 18px rgba(225,29,72,0.25);
 }
+.btn-submit-final:hover{background:var(--btn-red-hover)}
+
+/* মেগা ফুটার */
+.trust-strip{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:20px;
+  padding:26px clamp(18px,4vw,40px);
+  background:#ffffff;
+  border-radius:22px 22px 0 0;
+  border:1px solid var(--border-color);
+}
+.trust-item{display:flex;align-items:center;gap:14px}
+.trust-item .icon{font-size:28px}
+.trust-item h4{font-size:15px;font-weight:700;color:var(--text-main)}
+.trust-item p{font-size:13px;color:var(--text-muted);margin-top:2px}
+
+.site-footer{
+  background:#ffffff;
+  border:1px solid var(--border-color);
+  border-top:none;
+  border-radius:0 0 22px 22px;
+  padding:42px clamp(20px,5vw,70px) 25px;
+  color:var(--text-muted);
+  font-size:13.5px;
+}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:35px;margin-bottom:35px}
+.footer-col h4{color:var(--text-main);font-size:16px;font-weight:700;margin-bottom:14px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{color:var(--text-muted);transition:.2s}
+.footer-col ul li a:hover{color:var(--text-main);text-decoration:underline}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding-top:20px;border-top:1px solid var(--border-color);font-size:13px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:#0f172a;color:#fff;padding:12px 24px;border-radius:30px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:300}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
 @media(max-width:860px){
- .page{padding:6px}
- .hero{padding:18px 14px;border-radius:22px}
- header{grid-template-columns:1fr auto}
- .nav-pill{grid-column:1/-1;grid-row:2;overflow-x:auto;justify-self:center;max-width:100%}
- .search{top:100px}
- main{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
- .stage{width:100%;height:clamp(260px,38vh,340px)}
- .btns{width:100%;flex-direction:row}
- .footer-grid{grid-template-columns:1fr}
+  .dedicated-order-layout{grid-template-columns:1fr;gap:24px}
+  .order-img-box{height:300px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:24px}
 }
 @media(max-width:560px){
- .grid{grid-template-columns:1fr 1fr;gap:12px}
- .pi{height:150px}
- .pb .v{font-size:13px;padding:9px 4px}
- .mask.on{place-items:end center;padding:0}
- .box{max-width:none;border-radius:24px 24px 0 0;max-height:92vh}
+  .product-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .pi{height:140px}
+  .card-dual-actions{flex-direction:column;gap:6px}
+  .circle-cat-grid{grid-template-columns:repeat(3, 1fr)}
+  .footer-grid{grid-template-columns:1fr}
+  .trust-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:18px 12px}
+  .trust-item{gap:8px;align-items:flex-start}
+  .trust-item .icon{font-size:24px}
 }
 </style>
 </head>
 <body>
-<div class="page">
- <div class="hero glass">
-  <header>
-   <!-- শুধু GLOWLIO নামসহ লোগো -->
-   <a href="#" class="glowlio-text">GLOWLIO</a>
 
-   <!-- ন্যাভবার: ট্র্যাক অর্ডার বাদ দিয়ে পরিচ্ছন্ন মেনু -->
-   <nav class="nav-pill">
-    <button class="on" data-n="p">হোম</button>
-    <button data-n="all">প্রোডাক্টস</button>
-    <button data-n="reviews">রিভিউ</button>
-    <button data-n="about">আমাদের সম্পর্কে</button>
-   </nav>
+<div class="app-container">
+  <!-- ওজেরিও ইন্সপায়ার্ড প্রিমিয়াম হেডার -->
+  <header class="white-card top-header-box">
+    <div class="header-row-1">
+      <div class="header-menu-btn" onclick="navigatePage('home')">☰</div>
 
-   <div class="icons">
-    <button class="ic" id="sBtn" aria-label="খুঁজুন">🔍</button>
-    <button class="ic" id="cartBtn" aria-label="ব্যাগ">🛍️<span class="badge" id="badge">০</span></button>
-   </div>
-   <div class="search" id="search"><input id="q" type="search" placeholder="প্রোডাক্ট খুঁজুন…" autocomplete="off"><ul class="drop" id="drop"></ul></div>
+      <!-- মাঝখানে আসল GLOWLIO মুন লোগো -->
+      <div class="header-logo-center" onclick="navigatePage('home')">
+        <img id="mainGlowlioLogo" class="glowlio-real-logo-img" alt="GLOWLIO">
+      </div>
+
+      <div class="header-right-icons">
+        <button class="ic" type="button" onclick="openWishlistModal()" aria-label="উইশলিস্ট">♡</button>
+        <div class="ic" onclick="openCartModal()" aria-label="ব্যাগ">🛍️<span class="badge" id="badge">০</span></div>
+      </div>
+    </div>
+
+    <!-- বড় সার্চ বার -->
+    <div class="search-wrapper-ogerio">
+      <div class="search-bar-ogerio">
+        <span style="font-size:18px;color:#94a3b8;">🔍</span>
+        <input type="search" id="q" placeholder="Search products, brands or ingredients..." autocomplete="off">
+        <span class="search-cam-icon">📷</span>
+        <button class="search-submit-btn" onclick="handleSearchClick()">Search</button>
+      </div>
+      <ul class="drop" id="drop"></ul>
+    </div>
+
+    <!-- ন্যাভবার পিলস: ক্লিক করলেই অন্য পেজে নিয়ে যায় -->
+    <nav class="nav-pill-row">
+      <button class="on" id="navHome" onclick="navigatePage('home')">হোম</button>
+      <button id="navProducts" onclick="navigatePage('home');scrollToProducts();">প্রোডাক্টস</button>
+      <button id="navBlog" onclick="navigatePage('blog')">ব্লগ ও স্কিন টিপস</button>
+      <button id="navTrack" onclick="navigatePage('track')">ট্র্যাক অর্ডার</button>
+      <button id="navAbout" onclick="navigatePage('about')">আমাদের সম্পর্কে</button>
+    </nav>
   </header>
 
-  <main>
-   <section class="left">
-    <div class="catl fade" id="catl"></div>
-    <h1 class="fade" id="title"></h1>
-   </section>
+  <!-- ======================================================== -->
+  <!-- পেজ ১: হোম পেজ (#home) -->
+  <!-- ======================================================== -->
+  <div class="page-view active" id="view-home">
+    <!-- ৪ সেকেন্ড পর পর চেঞ্জ হওয়া ৩টি অফার পোস্টার ব্যানার -->
+    <div class="banner-slider-box" id="sliderBanner"><div id="slideItems"></div></div>
 
-   <div class="mid">
-    <!-- ড্র্যাগ ছাড়া সম্পূর্ণ স্ট্যাটিক ফ্লোটিং স্টেজ -->
-    <section class="stage" id="stage">
-     <div class="vis" id="vis"></div>
-     <div class="shadow"></div>
+    <!-- ওজেরিও গোল ক্যাটাগরি গ্রিড -->
+    <section class="white-card category-section-ogerio">
+      <div class="cat-sec-header">
+        <h3>Shop by category</h3>
+        <a href="javascript:scrollToProducts()" class="explore-all-link">Explore all ➔</a>
+      </div>
+      <div class="circle-cat-grid" id="categoryCircleGrid"></div>
     </section>
 
-    <!-- প্রোডাক্টের ছবির নিচে পরিবর্তনের বাটন ও কাউন্টার -->
-    <div class="product-nav-strip">
-     <button class="nav-action-btn" id="prev" aria-label="পূর্ববর্তী">❮</button>
-     <span class="cnt-display" id="cnt">১ / ৩</span>
-     <button class="nav-action-btn" id="next" aria-label="পরবর্তী">❯</button>
-    </div>
-
-    <!-- বাটনসমূহ ঠিক নিচে সাজানো -->
-    <div class="btns">
-     <button class="btn btn-primary" id="buy">এখনই অর্ডার করুন</button>
-     <button class="btn btn-ghost" id="add">+ ব্যাগে যোগ</button>
-    </div>
-   </div>
-
-   <section class="right">
-    <p class="desc fade" id="desc"></p>
-    <div class="pbox">
-      <div class="price fade" id="price"></div>
-      <div class="old fade" id="old"></div>
-      <div class="save fade" id="save"></div>
-    </div>
-   </section>
-
-   <dl class="specs fade" id="specs"></dl>
-  </main>
- </div>
-
- <!-- মাঝখানের স্লিম রিভিউ ও কমেন্ট প্যানেল -->
- <section class="review-panel glass" id="reviewsSec">
-  <div class="review-header">
-    <h3>
-      💬 প্রোডাক্ট সম্পর্কে মতামত
-      <span class="rating-pill" id="avgRatingBadge">রিভিউ এখনো চালু নয়</span>
-    </h3>
-    <button class="btn-write-review" id="toggleReviewFormBtn" type="button">✍️ মতামত দিন</button>
+    <!-- হোম পেজ প্রোডাক্ট গ্রিড -->
+    <section class="white-card home-grid-sec" id="productsGridSec">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="font-size:20px;font-weight:700;">Trending Skincare Products</h3>
+        <span style="font-size:13px;color:var(--text-muted);" id="currentCatLabel">সব ক্যাটাগরি</span>
+      </div>
+      <div class="product-grid" id="homeProductGrid"></div>
+    </section>
   </div>
 
-  <div class="review-slider-track" id="reviewTrack">
-    <!-- ডায়নামিক রিভিউ কার্ড -->
+  <!-- ======================================================== -->
+  <!-- পেজ ২: আলাদা “অর্ডার পেজ” (হোম পেজ থেকে ক্লিক করলেই এখানে আসবে) -->
+  <!-- ======================================================== -->
+  <div class="page-view" id="view-order-page">
+    <div class="white-card order-page-top-bar">
+      <h3 style="font-size:18px;font-weight:700;">প্রোডাক্ট অর্ডার পেজ</h3>
+      <button class="back-btn" onclick="navigatePage('home')">❮ হোম পেজে ফিরে যান</button>
+    </div>
+
+    <!-- প্রোডাক্টের ইমেজ, প্রাইস, দুটি লাল বাটন এবং নিচে ডেসক্রিপশন -->
+    <div class="white-card dedicated-order-layout">
+      <!-- প্রোডাক্টের বড় ইমেজ -->
+      <div class="order-img-box">
+        <img id="orderPageImg" src="" alt="Product">
+      </div>
+
+      <!-- তথ্য, প্রাইস, বাটন ও ডেসক্রিপশন -->
+      <div class="order-info-col">
+        <div>
+          <span style="font-size:13px;color:var(--btn-red);font-weight:700;text-transform:uppercase;" id="orderPageCat">ক্যাটাগরি</span>
+          <h1 style="margin:6px 0;" id="orderPageTitle">লোড হচ্ছে...</h1>
+        </div>
+
+        <!-- প্রাইস সেকশন -->
+        <div class="order-price-row">
+          <span class="now" id="orderPagePrice">৳ ০</span>
+          <span class="old" id="orderPageOldPrice">৳ ০</span>
+          <span style="background:#dcfce7;color:#15803d;font-weight:700;font-size:13px;padding:3px 10px;border-radius:20px;" id="orderPageDiscount">০% ছাড়</span>
+        </div>
+
+        <!-- পাশাপাশি দুটি লাল বাটন -->
+        <div class="order-actions-row">
+          <button class="btn-order-now-red" onclick="openOrderModalForCurrent()">🛍️ এখনই অর্ডার করুন</button>
+          <button class="btn-add-cart-red" onclick="addCurrentToCart()">+ কার্টে যোগ করুন</button>
+        </div>
+        <button id="orderWishlistButton" class="wishlist-card-btn" type="button">♡ পছন্দের তালিকায় রাখুন</button>
+
+        <!-- এরপরে ডেসক্রিপশন (বিবরণ) -->
+        <div class="order-desc-box">
+          <h4>প্রোডাক্ট বিবরণ ও উপকারিতা:</h4>
+          <p id="orderPageDesc">লোড হচ্ছে...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ডেসক্রিপশনের নিচে কাস্টমার রিভিউ ও মতামত -->
+    <section class="white-card reviews-section">
+      <div class="reviews-header">
+        <h3 style="font-size:18px;font-weight:700;">💬 কাস্টমার রিভিউ ও মতামত</h3>
+        <span style="background:#fef3c7;color:#b45309;padding:4px 12px;border-radius:14px;font-size:13px;font-weight:700;" id="orderAvgRating">★ 4.9 / 5</span>
+      </div>
+      <div class="reviews-grid" id="orderReviewsTrack"></div>
+
+      <div style="background:#f8fafc;padding:16px;border-radius:16px;margin-top:10px;border:1px solid var(--border-color);">
+        <h4 style="font-size:15px;font-weight:700;margin-bottom:10px;">আপনার রিভিউ লিখুন:</h4>
+        <form onsubmit="handleReviewSubmit(event)">
+          <div class="grid2">
+            <div class="row">
+              <label>নাম</label>
+              <input type="text" id="revName" required placeholder="আপনার নাম">
+            </div>
+            <div class="row">
+              <label>রেটিং</label>
+              <select id="revStars">
+                <option value="5">⭐⭐⭐⭐⭐ (৫ স্টার)</option>
+                <option value="4">⭐⭐⭐⭐ (৪ স্টার)</option>
+                <option value="3">⭐⭐⭐ (৩ স্টার)</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <label>মতামত</label>
+            <textarea id="revComment" rows="2" required placeholder="প্রোডাক্টটি কেমন লেগেছে লিখুন..."></textarea>
+          </div>
+          <button type="submit" class="btn-order-now-red" style="padding:10px 24px;border-radius:10px;max-width:200px;">রিভিউ পোস্ট করুন</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- সবার নিচে বাকি সব প্রোডাক্টের সাজেশন -->
+    <section class="white-card more-products-sec">
+      <h3 style="font-size:20px;font-weight:700;margin-bottom:14px;">আমাদের আরও অথেনটিক প্রোডাক্টসমূহ</h3>
+      <div class="product-grid" id="recommendGrid"></div>
+    </section>
   </div>
 
-  <div class="review-form-box" id="reviewFormBox">
-    <form id="newReviewForm" onsubmit="handleReviewSubmit(event)">
-      <div class="grid2">
-        <div class="row">
-          <label>আপনার নাম</label>
-          <input type="text" id="revAuthor" required placeholder="নাম লিখুন">
+  <!-- ======================================================== -->
+  <!-- পেজ ৩: নতুন ব্লগ পেজ (#blog) -->
+  <!-- ======================================================== -->
+  <div class="page-view" id="view-blog">
+    <div class="white-card blog-page-box">
+      <div style="text-align:center;max-width:650px;margin:0 auto;">
+        <span class="slide-badge">GLOWLIO BEAUTY JOURNAL</span>
+        <h2 style="font-size:28px;font-weight:700;margin:6px 0;">স্কিনকেয়ার গাইড ও বিউটি টিপস</h2>
+        <p style="color:var(--text-muted);font-size:14.5px;">বিশেষজ্ঞদের পরামর্শ ও সঠিক স্কিনকেয়ার রুটিন জেনে নিজের ত্বককে রাখুন প্রাণবন্ত।</p>
+      </div>
+      <div class="blog-grid" id="blogsContainer"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- পেজ ৪: আমাদের সম্পর্কে, কান্দিরপাড় আউটলেট ও সোশ্যাল মিডিয়া -->
+  <!-- ======================================================== -->
+  <div class="page-view" id="view-about">
+    <div class="white-card about-page-box">
+      <h2 id="aboutHeading">আমাদের সম্পর্কে (About GLOWLIO)</h2>
+      <p id="aboutText" style="font-size:15px;line-height:1.8;color:var(--text-muted);">
+        <strong>GLOWLIO</strong> বাংলাদেশে প্রিমিয়াম ও ১০০% অথেনটিক স্কিনকেয়ার এবং পার্সোনাল কেয়ার পণ্যের নির্ভরযোগ্য বিশ্বস্ত নাম। আমরা সরাসরি কোরিয়া, ইউকে এবং ইউএসএ থেকে আমদানি করা অফিসিয়াল ও জেনুইন স্কিনকেয়ার পণ্য সারা বাংলাদেশে হোম ডেলিভারি দিচ্ছি।
+      </p>
+
+      <div style="background:#f8fafc;border:1px solid var(--border-color);border-radius:16px;padding:20px;margin-top:10px;">
+        <h3 id="aboutOutletHeading" style="font-size:17px;font-weight:700;color:var(--text-main);margin-bottom:8px;">📍 আমাদের একমাত্র আউটলেট ঠিকানা:</h3>
+        <p id="outletAddress" style="font-size:15px;font-weight:600;color:#0f172a;line-height:1.6;">
+          দোকান নং ২০৪ (২য় তলা), সাত্তার খান কমপ্লেক্স মার্কেট,<br>
+          কান্দিরপাড়, কুমিল্লা সদর, কুমিল্লা।
+        </p>
+        <div id="aboutContact" style="margin-top:10px;color:var(--text-muted);font-size:14px;">
+          📞 হেল্পলাইন: <strong>01580600964</strong> | ✉ ইমেইল: <strong>glowliobd@gmail.com</strong>
         </div>
-        <div class="row">
-          <label>রেটিং</label>
-          <select id="revStars">
-            <option value="5">⭐⭐⭐⭐⭐ (৫ স্টার)</option>
-            <option value="4">⭐⭐⭐⭐ (৪ স্টার)</option>
-            <option value="3">⭐⭐⭐ (৩ স্টার)</option>
-            <option value="2">⭐⭐ (২ স্টার)</option>
-            <option value="1">⭐ (১ স্টার)</option>
-          </select>
+
+        <div style="margin-top:16px;">
+          <h4 id="aboutSocialHeading" style="font-size:15px;font-weight:700;margin-bottom:10px;">সোশ্যাল মিডিয়ায় আমাদের সাথে যুক্ত থাকুন:</h4>
+          <div class="social-buttons-box">
+            <a id="fbAboutLink" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="soc-icon-btn" title="Facebook"><img id="fbIconImg" alt="FB"></a>
+            <a id="instaAboutLink" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="soc-icon-btn" title="Instagram"><img id="instaIconImg" alt="IG"></a>
+            <a id="msgAboutLink" href="https://m.me/yourpage" target="_blank" rel="noopener noreferrer" class="soc-icon-btn" title="Messenger"><img id="msgIconImg" alt="MSG"></a>
+            <a id="waAboutLink" href="https://wa.me/8801580600964" target="_blank" rel="noopener noreferrer" class="soc-icon-btn" title="WhatsApp"><img id="waIconImg" alt="WA"></a>
+          </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- পেজ ৫: অর্ডার ট্র্যাকিং পেজ -->
+  <!-- ======================================================== -->
+  <div class="page-view" id="view-track">
+    <div class="white-card track-page-box">
+      <h2 style="font-size:22px;font-weight:700;margin-bottom:6px;">🚚 আপনার অর্ডার ট্র্যাক করুন</h2>
+      <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px;">অর্ডার কনফার্মেশনে পাওয়া UUID নম্বর এবং অর্ডারের সময় দেওয়া ফোন নম্বর দিন।</p>
+      <div class="row">
+        <label>অর্ডার নম্বর (UUID):</label>
+        <input type="text" id="trackInput" placeholder="অর্ডার নম্বর দিন">
       </div>
       <div class="row">
-        <label>আপনার অভিজ্ঞতা / মতামত</label>
-        <textarea id="revComment" rows="2" required placeholder="প্রোডাক্টটি কেমন লেগেছে লিখুন..."></textarea>
+        <label>অর্ডারের সময় দেওয়া মোবাইল নম্বর</label>
+        <input type="tel" id="trackPhone" placeholder="01XXXXXXXXX">
       </div>
-      <button type="submit" class="ok" style="padding:10px;font-size:14px;max-width:200px;">রিভিউ পোস্ট করুন</button>
-    </form>
-  </div>
- </section>
-
- <!-- সব প্রোডাক্টের গ্রিড সেকশন -->
- <section class="shop glass" id="shop">
-  <div class="shop-h">
-    <h2>আমাদের সব অথেনটিক প্রোডাক্ট</h2>
-    <p>পছন্দের প্রোডাক্টে ট্যাপ করুন, উপরে ওপেন হবে এবং অর্ডার করতে পারবেন</p>
-  </div>
-  <div class="cats" id="cats"></div>
-  <div class="grid" id="grid"></div>
- </section>
-</div>
-
-<!-- মেগা ফুটার -->
-<div class="trust-strip">
-  <div class="trust-item">
-    <span class="icon">🛡️</span>
-    <div>
-      <h4>Shop with confidence</h4>
-      <p>১০০% অরিজিনাল ও অথেনটিক গ্যারান্টি</p>
-    </div>
-  </div>
-  <div class="trust-item">
-    <span class="icon">🚚</span>
-    <div>
-      <h4>Delivery across Bangladesh</h4>
-      <p>সরাসরি আপনার ঠিকানায় ক্যাশ অন ডেলিভারি</p>
-    </div>
-  </div>
-  <div class="trust-item">
-    <span class="icon">🎧</span>
-    <div>
-      <h4>Here to help you</h4>
-      <p>যেকোনো সহায়তায় কল করুন: 01580600964</p>
-    </div>
-  </div>
-</div>
-
-<footer class="site-footer" id="footerAbout">
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <div class="glowlio-text" style="font-size:22px;margin-bottom:12px;">GLOWLIO</div>
-      <p>
-        Glowlio বাংলাদেশে প্রিমিয়াম ও ১০০% অথেনটিক স্কিনকেয়ার পণ্যের নির্ভরযোগ্য শপ। আমরা কোরিয়া, ইউকে ও ইউএসএ থেকে সরাসরি ইম্পোর্টেড জেনুইন পণ্য ক্যাশ অন ডেলিভারিতে সরবরাহ করি।
-      </p>
-      <div class="contact-line">📞 হেল্পলাইন: 01580600964</div>
-      <div class="contact-line">✉ ইমেইল: glowliobd@gmail.com</div>
-    </div>
-
-    <div class="footer-col">
-      <h4>Shop & Offers</h4>
-      <ul>
-        <li><a href="#shop">All Products</a></li>
-        <li><a href="#shop">Face Washes</a></li>
-        <li><a href="#shop">Serums & Essences</a></li>
-        <li><a href="#shop">Toners & Mists</a></li>
-        <li><a href="#shop">Trending Offers</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-col">
-      <h4>Help & Orders</h4>
-      <ul>
-        <li><a href="javascript:void(0)" onclick="openTrackModal()">Track your order</a></li>
-        <li><a href="javascript:void(0)" onclick="showModalInfo('অর্ডার করার নিয়ম', '১. পছন্দের প্রোডাক্টের \'এখনই অর্ডার করুন\' বাটনে চাপুন।<br>২. আপনার নাম, মোবাইল নম্বর ও ঠিকানা দিন।<br>৩. কনফার্ম বাটনে চাপলেই অর্ডার সম্পন্ন হবে। পণ্য হাতে পেয়ে মূল্য পরিশোধ করবেন।')">How to place an order</a></li>
-        <li><a href="javascript:void(0)" onclick="showModalInfo('ডেলিভারি সংক্রান্ত', 'ঢাকা সিটির ভেতরে ডেলিভারি চার্জ ৭০ টাকা (১-২ দিন)। ঢাকা সিটির বাইরে ১২০ টাকা (২-৩ দিন)।')">Delivery Details</a></li>
-        <li><a href="javascript:void(0)" onclick="showModalInfo('FAQs', 'প্রশ্ন: আপনাদের প্রোডাক্ট কি ১০০% আসল?<br>উত্তর: হ্যাঁ, আমরা প্রতিটি প্রোডাক্ট অফিসিয়াল সোর্স থেকে সংগ্রহ করি এবং ১০০% মান নিশ্চিত করি।')">FAQs</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-col">
-      <h4>About & Policies</h4>
-      <ul>
-        <li><a href="javascript:void(0)" onclick="showModalInfo('About GLOWLIO', 'Glowlio আপনার ত্বকের সুস্থতা ও সৌন্দর্যের নির্ভরযোগ্য অংশীদার। নকল বা ক্ষতিকর পণ্য থেকে আপনার ত্বককে সুরক্ষা দেওয়াই আমাদের অঙ্গীকার।')">About GLOWLIO</a></li>
-        <li><a href="javascript:void(0)" onclick="showModalInfo('কেন Glowlio বেছে নেবেন?', '• ১০০% জেনুইন ইম্পোর্টেড প্রোডাক্ট<br>• ক্যাশ অন ডেলিভারি সুবিধা<br>• দ্রুততম হোম ডেলিভারি<br>• স্কিন কনসালটেশন সাপোর্ট')">Why choose GLOWLIO</a></li>
-        <li><a href="javascript:void(0)" onclick="showModalInfo('রিটার্ন ও রিফান্ড পলিসি', 'ডেলিভারি ম্যানের সামনে পণ্য চেক করে নিন। ভুল বা ক্ষতিগ্রস্ত পণ্য পেলে সাথে সাথে ফেরত দিতে পারবেন।')">Returns & Refunds</a></li>
-        <li><a href="javascript:void(0)" onclick="showModalInfo('প্রাইভেসি পলিসি', 'আপনার নাম, ঠিকানা ও ফোন নম্বর সম্পূর্ণ নিরাপদ এবং শুধুমাত্র ডেলিভারি কাজের জন্য ব্যবহৃত হয়।')">Privacy Policy</a></li>
-        <li><a href="javascript:void(0)" onclick="showModalInfo('টার্মস অ্যান্ড কন্ডিশনস', '১. অর্ডার প্লেস করার পর আমাদের প্রতিনিধি ফোন করে কনফার্ম করবেন।<br>২. স্টক শেষ হওয়ার পূর্বে পণ্য সংরক্ষিত হবে।')">Terms & Conditions</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-col">
-      <h4>Visit our stores</h4>
-      <div class="store-box">
-        <strong>📍 ধানমন্ডি, ঢাকা</strong>
-        <span>লেভেল ৩, সীমান্ত স্কয়ার শপিং মল, ধানমন্ডি, ঢাকা।</span>
-      </div>
-      <div class="store-box">
-        <strong>📍 চকবাজার, চট্টগ্রাম</strong>
-        <span>শপ ১২, সাফ আমিন শপিং মল, চকবাজার, চট্টগ্রাম।</span>
-      </div>
+      <button class="btn-submit-final" onclick="handleTrackOrder()">সার্চ করুন</button>
+      <div id="trackResultBox" style="margin-top:15px;"></div>
     </div>
   </div>
 
-  <div class="footer-bottom">
-    <div>© 2026 GLOWLIO. All rights reserved. ১০০% অথেনটিক স্কিনকেয়ার।</div>
-    <div>পেমেন্ট মেথড: bKash • Nagad • Cash on Delivery</div>
-  </div>
-</footer>
+  <!-- ======================================================== -->
+  <!-- মেগা ফুটার -->
+  <!-- ======================================================== -->
+  <div>
+    <div class="trust-strip" id="trustFeaturesGrid"></div>
 
-<!-- ব্যাগ মডাল -->
-<div class="mask" id="cartM">
- <div class="box" role="dialog">
-  <div class="mh"><h3 id="cartH">🛒 আপনার শপিং ব্যাগ</h3><button class="x" data-close>&times;</button></div>
-  <div id="cartBody"></div>
- </div>
-</div>
-
-<!-- অর্ডার মডাল (+ / - কাউন্টার সহ) -->
-<div class="mask" id="orderM">
- <div class="box" role="dialog">
-  <div class="mh"><h3>🛍️ ডেলিভারি ঠিকানা দিন</h3><button class="x" data-close>&times;</button></div>
-  <div id="orderBody"></div>
- </div>
-</div>
-
-<!-- অর্ডার ট্র্যাকিং মডাল -->
-<div class="mask" id="trackM">
- <div class="box" role="dialog">
-  <div class="mh"><h3>🚚 আপনার অর্ডার ট্র্যাক করুন</h3><button class="x" data-close>&times;</button></div>
-  <div style="padding:10px 0;">
-    <div class="row">
-      <label>অর্ডার নাম্বার বা মোবাইল নম্বর দিন</label>
-      <input type="text" id="trackInput" placeholder="যেমন: ORD-123456 বা 01XXXXXXXXX">
-    </div>
-    <button class="ok" onclick="handleTrackOrder()">সার্চ করুন</button>
-    <div id="trackResultBox" style="margin-top:15px;"></div>
-  </div>
- </div>
-</div>
-
-<div class="toast" id="toast" role="status"></div>
-
-<script>
-let DELIVERY = 70;
-let currentOrderQty = 1;
-let supabaseClient = null;
-let productFromRow = null;
-
-let products = [];
-let CATS = [];
-const $ = id => document.getElementById(id);
-const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
-const toEn = s => String(s==null?"":s).replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯"[d]);
-const taka = n => "৳ " + bn(n.toLocaleString("en-US"));
-const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char]));
-
-let cur = 0, busy = false, cart = {}, cat = "সব";
-const fades = ["catl","title","desc","price","old","save"].map($);
-
-function theme(p){
-  const r = document.documentElement.style;
-  r.setProperty("--c1", p.c1 || "#4a121a");
-  r.setProperty("--c2", p.c2 || "#0d080a");
-}
-
-function showPrice(){
-  const p = products[cur];
-  $("price").textContent = taka(p.price);
-  $("old").textContent = taka(p.old);
-  $("save").textContent = "সাশ্রয় " + taka(p.old - p.price);
-}
-
-function fill(p){
-  $("title").textContent = p.name;
-  $("desc").textContent = p.desc;
-  $("catl").textContent = p.category || "স্কিন কেয়ার";
-  $("cnt").textContent = bn(cur + 1) + " / " + bn(products.length);
-
-  $("specs").innerHTML = "";
-  [["ধরন", p.category || "স্কিন কেয়ার"], ["ব্র্যান্ড ট্যাগ", p.tag]].forEach(([k,v]) => {
-    if(v){
-      const d = document.createElement("div");
-      d.innerHTML = `<dt>${escapeHtml(k)}:</dt><dd>${escapeHtml(v)}</dd>`;
-      $("specs").appendChild(d);
-    }
-  });
-
-  showPrice();
-  $("vis").innerHTML = `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}">`;
-  theme(p);
-  renderReviews(p);
-  document.querySelectorAll(".pc").forEach(c => c.classList.toggle("on", +c.dataset.i === cur));
-}
-
-function go(i, dir = 1){
-  if(busy || i === cur) return;
-  busy = true; cur = i;
-  fades.forEach(e => e.classList.add("hide"));
-  const v = $("vis");
-  v.animate([{opacity:1, transform:"none"}, {opacity:0, transform:`translateY(${-70*dir}px) scale(.8)`}], {duration:250, easing:"ease-in", fill:"forwards"}).finished.then(() => {
-    fill(products[cur]);
-    fades.forEach(e => e.classList.remove("hide"));
-    return v.animate([{opacity:0, transform:"translateY(70px) scale(.7)"}, {opacity:1, transform:"none"}], {duration:600, easing:"cubic-bezier(.2,1,.3,1)", fill:"forwards"}).finished;
-  }).then(() => {
-    v.getAnimations().forEach(a => a.cancel());
-    busy = false;
-  });
-}
-
-// শুধুমাত্র বাটন ক্লিকেই প্রোডাক্ট পরিবর্তন হবে
-const step = d => go((cur + d + products.length) % products.length, d);
-$("next").onclick = () => step(1);
-$("prev").onclick = () => step(-1);
-
-/* Supabase থেকে অনুমোদিত রিভিউ দেখানো */
-async function renderReviews(p){
-  const track = $("reviewTrack");
-  const badge = $("avgRatingBadge");
-  const formBox = $("reviewFormBox");
-
-  $("toggleReviewFormBtn").onclick = () => {
-    formBox.classList.toggle("open");
-    formBox.scrollIntoView({behavior:"smooth",block:"nearest"});
-  };
-
-  track.replaceChildren();
-  const note = document.createElement("div");
-  note.style.cssText = "color:#aaa;font-size:13px;padding:10px;";
-  note.textContent = "রিভিউ লোড হচ্ছে…";
-  track.appendChild(note);
-
-  if(!supabaseClient){
-    note.textContent = "রিভিউ সংযোগ পাওয়া যায়নি।";
-    return;
-  }
-
-  const {data,error} = await supabaseClient.from("reviews")
-    .select("customer_name,rating,comment,created_at")
-    .eq("product_id",p.id)
-    .eq("is_approved",true)
-    .order("created_at",{ascending:false})
-    .limit(30);
-
-  if(products[cur]?.id !== p.id) return;
-  track.replaceChildren();
-
-  if(error){
-    console.error("Reviews could not be loaded:",error);
-    note.textContent = "রিভিউ লোড করা যায়নি। Supabase policy পরীক্ষা করুন।";
-    track.appendChild(note);
-    badge.textContent = "রিভিউ";
-    return;
-  }
-
-  const reviews = data || [];
-  badge.textContent = reviews.length
-    ? "⭐ " + (reviews.reduce((sum,r) => sum + Number(r.rating),0) / reviews.length).toFixed(1) + " · " + bn(reviews.length) + "টি"
-    : "এখনো রিভিউ নেই";
-
-  if(!reviews.length){
-    note.textContent = "এই প্রোডাক্টের এখনো অনুমোদিত রিভিউ নেই।";
-    track.appendChild(note);
-    return;
-  }
-
-  reviews.forEach(review => {
-    const card = document.createElement("article");
-    card.className = "review-card";
-
-    const heading = document.createElement("div");
-    heading.className = "review-user";
-
-    const customerName = document.createElement("span");
-    customerName.textContent = review.customer_name;
-
-    const stars = document.createElement("span");
-    stars.className = "review-stars";
-    const rating = Math.max(1, Math.min(5, Number(review.rating)));
-    stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
-
-    heading.append(customerName, stars);
-
-    const comment = document.createElement("p");
-    comment.className = "review-comment";
-    comment.textContent = review.comment;
-
-    card.append(heading, comment);
-    track.appendChild(card);
-  });
-}
-
-async function handleReviewSubmit(event){
-  event.preventDefault();
-
-  const product = products[cur];
-  if(!supabaseClient || !product){
-    toast("সংযোগ হয়নি। আবার চেষ্টা করুন।");
-    return;
-  }
-
-  const customerName = $("revAuthor").value.trim();
-  const rating = Number($("revStars").value);
-  const comment = $("revComment").value.trim();
-
-  if(customerName.length < 2 || customerName.length > 80 || comment.length < 3 || comment.length > 1000){
-    toast("নাম ২–৮০ অক্ষর এবং মতামত ৩–১০০০ অক্ষরের মধ্যে দিন।");
-    return;
-  }
-
-  const button = $("newReviewForm").querySelector("button[type='submit']");
-  button.disabled = true;
-
-  const {error} = await supabaseClient.from("reviews").insert({
-    product_id:product.id,
-    customer_name:customerName,
-    rating,
-    comment
-  });
-
-  button.disabled = false;
-
-  if(error){
-    console.error("Review submission failed:",error);
-    toast("রিভিউ জমা হয়নি। Supabase policy পরীক্ষা করুন।");
-    return;
-  }
-
-  $("newReviewForm").reset();
-  $("reviewFormBox").classList.remove("open");
-  toast("রিভিউ জমা হয়েছে। অ্যাডমিন অনুমোদনের পর সাইটে দেখা যাবে।");
-}
-
-/* লাইভ সার্চ */
-const q = $("q"), drop = $("drop");
-$("sBtn").onclick = () => { $("search").classList.toggle("on"); $("q").focus(); };
-q.addEventListener("input", () => {
-  const v = q.value.toLowerCase().trim();
-  drop.innerHTML = "";
-  const m = v ? products.map((p,i)=>({p,i})).filter(o => o.p.name.toLowerCase().includes(v) || o.p.tag.toLowerCase().includes(v)) : [];
-  drop.style.display = m.length ? "block" : "none";
-  m.forEach(({p,i}) => {
-    const li = document.createElement("li");
-    li.textContent = p.name + " (" + taka(p.price) + ")";
-    li.onclick = () => {
-      go(i, i > cur ? 1 : -1);
-      scrollTo({top:0, behavior:"smooth"});
-      q.value = "";
-      drop.style.display = "none";
-    };
-    drop.appendChild(li);
-  });
-});
-document.addEventListener("click", e => {
-  if(!e.target.closest(".search")) drop.style.display = "none";
-});
-
-function toast(m){
-  const t = $("toast");
-  t.textContent = m;
-  t.classList.add("on");
-  setTimeout(() => t.classList.remove("on"), 2500);
-}
-
-function closeAll(){
-  document.querySelectorAll(".mask").forEach(m => m.classList.remove("on"));
-}
-document.querySelectorAll(".mask").forEach(m => m.addEventListener("click", e => {
-  if(e.target === m || e.target.hasAttribute("data-close")) closeAll();
-}));
-
-/* গ্রিড রেন্ডার */
-function renderCats(){
-  const c = $("cats");
-  c.innerHTML = "";
-  ["সব", ...CATS].forEach(n => {
-    const b = document.createElement("button");
-    b.textContent = n;
-    b.className = n === cat ? "on" : "";
-    b.onclick = () => { cat = n; renderCats(); renderGrid(); };
-    c.appendChild(b);
-  });
-}
-
-function renderGrid(){
-  const g = $("grid");
-  g.innerHTML = "";
-  if(!products.length){ g.innerHTML = '<div class="soon">অ্যাডমিন প্যানেল থেকে প্রোডাক্ট যোগ করুন।</div>'; return; }
-  products.forEach((p, i) => {
-    if(cat !== "সব" && p.category !== cat) return;
-    const c = document.createElement("article");
-    c.className = "pc";
-    c.dataset.i = i;
-    c.style.setProperty("--a", p.c1 || "#4a121a");
-    c.style.setProperty("--b", p.c2 || "#0d080a");
-    c.innerHTML = `
-      <div class="pi"><img src="${p.image}" alt="${p.name}"></div>
-      <h3>${p.name}</h3>
-      <div class="pp"><b>${taka(p.price)}</b><s>${taka(p.old)}</s></div>
-      <div class="pb">
-        <button class="v">দেখুন ও অর্ডার</button>
-        <button class="q" aria-label="ব্যাগে যোগ">＋</button>
-      </div>
-    `;
-    const view = () => { go(i, i > cur ? 1 : -1); scrollTo({top:0, behavior:"smooth"}); };
-    c.onclick = e => { if(!e.target.closest(".q")) view(); };
-    c.querySelector(".q").onclick = () => addCart(p, 1);
-    if(i === cur) c.classList.add("on");
-    g.appendChild(c);
-  });
-}
-
-function addCart(p, n){
-  if(cart[p.id]) cart[p.id].q += n;
-  else cart[p.id] = {p, q: n};
-  $("badge").textContent = bn(Object.values(cart).reduce((a,b)=>a+b.q,0));
-  toast("ব্যাগে যোগ করা হয়েছে ✓");
-}
-
-/* শপিং ব্যাগ */
-function drawCart(){
-  const b = $("cartBody"), L = Object.values(cart);
-  b.innerHTML = "";
-  if(!L.length){
-    b.innerHTML = '<div style="text-align:center;color:#888;padding:30px;">আপনার ব্যাগ খালি</div>';
-    return;
-  }
-  L.forEach(({p,q}) => {
-    const d = document.createElement("div");
-    d.className = "item";
-    d.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee;">
+    <footer class="site-footer">
+      <div class="footer-grid">
         <div>
-          <strong>${escapeHtml(p.name)}</strong>
-          <div style="font-size:12px;color:#777;">${taka(p.price)} × ${bn(q)}</div>
+          <div style="margin-bottom:12px;">
+            <img id="footerGlowlioLogo" style="height:36px;object-fit:contain;" alt="GLOWLIO">
+          </div>
+          <p id="footerNotice" style="line-height:1.7;margin-bottom:12px;">
+            Glowlio বাংলাদেশে প্রিমিয়াম ও ১০০% অথেনটিক স্কিনকেয়ার পণ্যের নির্ভরযোগ্য শপ। আমরা কোরিয়া, ইউকে ও ইউএসএ থেকে সরাসরি ইম্পোর্টেড পণ্য সরবরাহ করি।
+          </p>
+          <div id="footerPhone" style="font-weight:600;color:var(--text-main);">📞 হেল্পলাইন: 01580600964</div>
+          <div id="footerEmail" style="margin-top:4px;">✉ ইমেইল: glowliobd@gmail.com</div>
         </div>
-        <div class="order-counter-btn">
-          <button onclick="changeCartQty(${p.id}, -1)">−</button>
-          <span>${bn(q)}</span>
-          <button onclick="changeCartQty(${p.id}, 1)">+</button>
+
+        <div class="footer-col">
+          <h4 id="footerCategoryHeading">ক্যাটাগরি</h4>
+          <ul id="footerCategoryList"></ul>
         </div>
-      </div>
-    `;
-    b.appendChild(d);
-  });
-  const sub = L.reduce((s,{p,q}) => s + p.price * q, 0);
-  const s = document.createElement("div");
-  s.className = "sum";
-  s.innerHTML = `
-    <div><span>সাবটোটাল</span><span>${taka(sub)}</span></div>
-    <div><span>ডেলিভারি চার্জ</span><span>${taka(DELIVERY)}</span></div>
-    <div class="tot"><span>সর্বমোট</span><span>${taka(sub + DELIVERY)}</span></div>
-  `;
-  b.appendChild(s);
-  const c = document.createElement("button");
-  c.className = "ok";
-  c.textContent = "চেকআউট করুন";
-  c.onclick = () => openOrderModal(L, true);
-  b.appendChild(c);
-}
-$("cartBtn").onclick = () => { drawCart(); $("cartM").classList.add("on"); };
-$("add").onclick = () => addCart(products[cur], 1);
 
-window.changeCartQty = (id, delta) => {
-  if(cart[id]){
-    cart[id].q += delta;
-    if(cart[id].q <= 0) delete cart[id];
-    $("badge").textContent = bn(Object.values(cart).reduce((a,b)=>a+b.q,0));
-    drawCart();
-  }
-};
-
-/* অর্ডার মডাল (+ / - কাউন্টার সহ) */
-$("buy").onclick = () => {
-  currentOrderQty = 1;
-  openOrderModal([{p: products[cur], q: currentOrderQty}], false);
-};
-
-function openOrderModal(items, fromCart){
-  renderOrderModalContent(items, fromCart);
-  $("cartM").classList.remove("on");
-  $("orderM").classList.add("on");
-}
-
-function renderOrderModalContent(items, fromCart){
-  const p = items[0].p;
-  const qty = fromCart ? items.reduce((s, i) => s + i.q, 0) : currentOrderQty;
-  const sub = fromCart ? items.reduce((s, i) => s + i.p.price * i.q, 0) : p.price * currentOrderQty;
-  const total = sub + DELIVERY;
-
-  $("orderBody").innerHTML = `
-    ${!fromCart ? `
-      <div class="order-product-strip">
-        <div>
-          <strong style="font-size:14px;">${escapeHtml(p.name)}</strong>
-          <p style="font-size:13px;color:#666;">মূল্য: ${taka(p.price)}</p>
+        <div class="footer-col">
+          <h4 id="footerHelpHeading">সহায়তা ও পলিসি</h4>
+          <ul id="footerHelpList"></ul>
         </div>
-        <div class="order-counter-btn">
-          <button type="button" onclick="changeOrderModalQty(-1)">−</button>
-          <span style="font-weight:bold;min-width:20px;text-align:center;">${bn(currentOrderQty)}</span>
-          <button type="button" onclick="changeOrderModalQty(1)">+</button>
+
+        <div class="footer-col">
+          <h4 id="footerOutletHeading">আমাদের একমাত্র আউটলেট</h4>
+          <p id="footerOutletAddress"><strong>📍 কান্দিরপাড়, কুমিল্লা</strong><br>দোকান নং ২০৪ (২য় তলা), সাত্তার খান কমপ্লেক্স মার্কেট, কান্দিরপাড়, কুমিল্লা সদর।</p>
+          
+          <div class="social-buttons-box" style="margin-top:12px;">
+            <a id="fbFooterLink" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="soc-icon-btn" title="Facebook"><img id="fbFooterImg" alt="FB"></a>
+            <a id="instaFooterLink" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="soc-icon-btn" title="Instagram"><img id="instaFooterImg" alt="IG"></a>
+            <a id="msgFooterLink" href="https://m.me/yourpage" target="_blank" rel="noopener noreferrer" class="soc-icon-btn" title="Messenger"><img id="msgFooterImg" alt="MSG"></a>
+            <a id="waFooterLink" href="https://wa.me/8801580600964" target="_blank" rel="noopener noreferrer" class="soc-icon-btn" title="WhatsApp"><img id="waFooterImg" alt="WA"></a>
+          </div>
         </div>
       </div>
-    ` : ''}
+
+      <div class="footer-bottom">
+        <div id="footerCopyright">© 2026 GLOWLIO. All rights reserved. ১০০% অথেনটিক স্কিনকেয়ার।</div>
+        <div id="footerPaymentText">পেমেন্ট মেথড: bKash • Nagad • Cash on Delivery</div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ======================================================== -->
+<!-- অর্ডার পপ-আপ মডাল (+ / - কোয়ান্টিটি সহ) -->
+<!-- ======================================================== -->
+<div class="mask" id="orderModal">
+  <div class="box">
+    <div class="mh">
+      <h3>🛍️ ক্যাশ অন ডেলিভারি অর্ডার ফরম</h3>
+      <span class="x" onclick="closeOrderModal()">&times;</span>
+    </div>
+
+    <div class="order-product-strip">
+      <div>
+        <strong id="modalProdTitle" style="font-size:14.5px;">প্রোডাক্টের নাম</strong>
+        <p style="font-size:13px;color:var(--text-muted);" id="modalProdPrice">মূল্য: ৳ ০</p>
+      </div>
+      <div class="order-counter-btn">
+        <button type="button" onclick="changeOrderQty(-1)">−</button>
+        <span id="orderQtyVal" style="font-weight:700;min-width:24px;text-align:center;">১</span>
+        <button type="button" onclick="changeOrderQty(1)">+</button>
+      </div>
+    </div>
 
     <div class="sum">
-      <div><span>প্রোডাক্ট সংখ্যা</span><span>${bn(qty)} টি</span></div>
-      <div><span>পণ্য মূল্য</span><span>${taka(sub)}</span></div>
-      <div><span>ডেলিভারি চার্জ</span><span>${taka(DELIVERY)}</span></div>
-      <div class="tot"><span>সর্বমোট (ক্যাশ অন ডেলিভারি)</span><span>${taka(total)}</span></div>
+      <div><span>প্রোডাক্ট সংখ্যা</span><span id="sumQty">১ টি</span></div>
+      <div><span>পণ্য মূল্য</span><span id="sumSubTotal">৳ ০</span></div>
+      <div><span>ডেলিভারি চার্জ</span><span>৳ ৭০</span></div>
+      <div class="tot"><span>সর্বমোট (পণ্য পেয়ে মূল্য দিন)</span><span id="sumGrandTotal">৳ ০</span></div>
     </div>
 
-    <form id="directOrderForm" onsubmit="submitDirectOrder(event, ${fromCart})">
+    <form id="finalOrderForm" onsubmit="submitFinalOrder(event)">
       <div class="row">
         <label>আপনার পূর্ণ নাম *</label>
         <input type="text" id="custName" required placeholder="নাম লিখুন">
@@ -930,127 +907,703 @@ function renderOrderModalContent(items, fromCart){
             <option value="">নির্বাচন করুন</option>
             <option>ঢাকা</option><option>চট্টগ্রাম</option><option>রাজশাহী</option>
             <option>খুলনা</option><option>বরিশাল</option><option>সিলেট</option>
-            <option>রংপুর</option><option>ময়মনসিংহ</option>
+            <option>রংপুর</option><option>ময়মনসিংহ</option>
           </select>
         </div>
         <div class="row">
-          <label>জেলা ও থানা *</label>
-          <input type="text" id="custCity" required placeholder="যেমন: মিরপুর, ঢাকা">
+          <label>জেলা ও উপজেলা / থানা *</label>
+          <input type="text" id="custCity" required placeholder="যেমন: কান্দিরপাড়, কুমিল্লা">
         </div>
       </div>
       <div class="row">
         <label>পূর্ণ ডেলিভারি ঠিকানা *</label>
-        <textarea id="custAddr" rows="2" required placeholder="বাড়ি নং, রোড নং, এলাকা বিস্তারিত"></textarea>
+        <textarea id="custAddr" rows="2" required placeholder="বাড়ি নং, রোড নং, এলাকা বিস্তারিত"></textarea>
       </div>
-      <button class="ok" type="submit">অর্ডার কনফার্ম করুন (ক্যাশ অন ডেলিভারি)</button>
+      <button type="submit" class="btn-submit-final">অর্ডার কনফার্ম করুন</button>
     </form>
-  `;
+  </div>
+</div>
+
+<!-- কার্ট ব্যাগ মডাল -->
+<div class="mask" id="cartModal">
+  <div class="box">
+    <div class="mh">
+      <h3>🛒 আপনার শপিং ব্যাগ</h3>
+      <span class="x" onclick="closeCartModal()">&times;</span>
+    </div>
+    <div id="cartListContainer"></div>
+    <div class="sum" id="cartSumBox" style="display:none;margin-top:14px;">
+      <div><span>সাবটোটাল</span><span id="cartSub">৳ ০</span></div>
+      <div><span>ডেলিভারি চার্জ</span><span>৳ ৭০</span></div>
+      <div class="tot"><span>সর্বমোট</span><span id="cartGrand">৳ ০</span></div>
+    </div>
+    <button class="btn-submit-final" id="cartCheckoutBtn" style="display:none;margin-top:10px;" onclick="checkoutFromCart()">চেকআউট করুন</button>
+  </div>
+</div>
+
+<div class="mask" id="wishlistModal">
+  <div class="box">
+    <div class="mh"><h3>♡ পছন্দের পণ্য</h3><span class="x" onclick="closeWishlistModal()">&times;</span></div>
+    <div id="wishlistItems"></div>
+  </div>
+</div>
+
+<div class="mask" id="blogModal">
+  <div class="box">
+    <div class="mh"><h3 id="blogModalTitle">ব্লগ</h3><span class="x" onclick="closeBlogModal()">&times;</span></div>
+    <div id="blogModalBody" style="line-height:1.8;white-space:pre-wrap"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// আপনার আপলোড করা আসল মুন লোগো ও সোশ্যাল আইকনসমূহ
+const GLOWLIO_LOGO_BASE64 = "https://i.ibb.co/3k5fHkm/glowlio-logo-moon.png";
+const FB_ICON = "https://i.ibb.co/68v8L2s/facebook-icon.png";
+const INSTA_ICON = "https://i.ibb.co/4T1XbQ0/instagram-icon.png";
+const MSG_ICON = "https://i.ibb.co/F8kFfVb/messenger-icon.png";
+const WA_ICON = "https://i.ibb.co/4pZ8N7x/whatsapp-icon.png";
+
+document.getElementById('mainGlowlioLogo').src = GLOWLIO_LOGO_BASE64;
+document.getElementById('footerGlowlioLogo').src = GLOWLIO_LOGO_BASE64;
+document.getElementById('fbIconImg').src = FB_ICON;
+document.getElementById('instaIconImg').src = INSTA_ICON;
+document.getElementById('msgIconImg').src = MSG_ICON;
+document.getElementById('waIconImg').src = WA_ICON;
+document.getElementById('fbFooterImg').src = FB_ICON;
+document.getElementById('instaFooterImg').src = INSTA_ICON;
+document.getElementById('msgFooterImg').src = MSG_ICON;
+document.getElementById('waFooterImg').src = WA_ICON;
+
+let DELIVERY = 70;
+let currentQty = 1;
+let curIndex = 0;
+let cart = {};
+let wishlistIds = JSON.parse(localStorage.getItem('glowlio-wishlist') || '[]');
+let currentCatFilter = "সব";
+
+// ডিফল্ট ক্যাটাগরি তালিকা
+let categoriesList = [
+  {name: "মেকআপ", icon: "💄"},
+  {name: "ফেসওয়াশ", icon: "🫧"},
+  {name: "সিরাম", icon: "🧪"},
+  {name: "টোনারস", icon: "🌸"}
+];
+let trustFeatures = [];
+
+let products = [];
+let blogPosts = [];
+let supabaseClient = null;
+let productFromRow = null;
+let currentOrderLines = [];
+let checkoutFromCartFlag = false;
+let siteSettings = {};
+let bannerTimer = null;
+let currentBlogPost = null;
+
+const $ = id => document.getElementById(id);
+const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const toEn = s => String(s==null?"":s).replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const taka = n => "৳ " + bn(n.toLocaleString("en-US"));
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeImageUrl = value => { try { const url=new URL(value,location.href); return ['https:','http:'].includes(url.protocol)?url.href:''; } catch { return ''; } };
+
+/* ======================================================== */
+/* পেজ সুইচিং কন্ট্রোল (SPA Multi-Page Switcher) */
+/* ======================================================== */
+function navigatePage(viewName){
+  document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-pill-row button').forEach(el => el.classList.remove('on'));
+
+  if(viewName === 'home'){
+    $('view-home').classList.add('active');
+    $('navHome').classList.add('on');
+    renderHomeGrid();
+  } else if(viewName === 'order-page'){
+    // সম্পূর্ণ আলাদা ডেডিকেটেড “অর্ডার পেজ” ওপেন হবে
+    $('view-order-page').classList.add('active');
+    renderDedicatedOrderPage();
+  } else if(viewName === 'blog'){
+    $('view-blog').classList.add('active');
+    $('navBlog').classList.add('on');
+    renderBlogGrid();
+  } else if(viewName === 'about'){
+    $('view-about').classList.add('active');
+    $('navAbout').classList.add('on');
+  } else if(viewName === 'track'){
+    $('view-track').classList.add('active');
+    $('navTrack').classList.add('on');
+  }
+  window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
-window.changeOrderModalQty = (delta) => {
-  currentOrderQty += delta;
-  if(currentOrderQty < 1) currentOrderQty = 1;
-  renderOrderModalContent([{p: products[cur], q: currentOrderQty}], false);
-};
+function scrollToProducts(){
+  setTimeout(() => {
+    $('productsGridSec').scrollIntoView({behavior: 'smooth'});
+  }, 100);
+}
 
-/* সার্ভারে সরাসরি অর্ডার সেভ */
-async function submitDirectOrder(e, fromCart){
-  e.preventDefault();
-  const name = $("custName").value.trim();
-  const phone = toEn($("custPhone").value).replace(/[\s-]/g, "");
-  const address = $("custAddr").value.trim() + ", " + $("custCity").value.trim() + ", " + $("custDiv").value;
-  if(!/^([+]88)?01[3-9]\d{8}$/.test(phone)){
-    toast("সঠিক মোবাইল নম্বর দিন (১১ ডিজিট)"); return;
+/* Supabase-এ অ্যাডমিনের প্রকাশ করা পোস্টার স্লাইডার */
+let currentSlide = 0;
+function startBannerRotation(){
+  if(bannerTimer) clearInterval(bannerTimer);
+  bannerTimer = setInterval(() => {
+    const slides = document.querySelectorAll('.slide-item');
+    if(slides.length < 2) return;
+    slides[currentSlide]?.classList.remove('active');
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide]?.classList.add('active');
+  }, 4000);
+}
+
+function renderBannerSlides(rows){
+  const host = $('slideItems'); host.replaceChildren(); currentSlide = 0;
+  (rows || []).filter(item => item.is_active).forEach((item, index) => {
+    const slide = document.createElement('article'); slide.className = `slide-item slide-${(index % 3) + 1}${index === 0 ? ' active' : ''}`;
+    const start = /^#[0-9a-f]{3,8}$/i.test(item.background_start || '') ? item.background_start : ['#0984e3','#d63031','#2d3436'][index % 3];
+    const end = /^#[0-9a-f]{3,8}$/i.test(item.background_end || '') ? item.background_end : ['#00cec9','#e17055','#636e72'][index % 3];
+    slide.style.background = `linear-gradient(135deg, ${start}, ${end})`;
+    const content = document.createElement('div'); content.className = 'slide-content';
+    const badge = document.createElement('span'); badge.className = 'slide-badge'; badge.textContent = item.badge_text || 'GLOWLIO OFFER';
+    const title = document.createElement('h2'); title.textContent = item.title;
+    const subtitle = document.createElement('p'); subtitle.textContent = item.subtitle || '';
+    content.append(badge, title, subtitle);
+    if(item.link_url){
+      try { const url = new URL(item.link_url, location.href); if(['https:','http:'].includes(url.protocol)){ const link = document.createElement('a'); link.className='slide-cta'; link.href=url.href; link.textContent=item.button_text || 'এখনই দেখুন'; content.appendChild(link); } } catch {}
+    }
+    slide.appendChild(content);
+    if(item.image_url){
+      try { const imgUrl = new URL(item.image_url); if(imgUrl.protocol === 'https:'){ const img=document.createElement('img'); img.className='slide-poster'; img.src=imgUrl.href; img.alt=item.title; slide.appendChild(img); } else { const icon=document.createElement('div'); icon.style.fontSize='60px'; icon.textContent=item.icon || '✨'; slide.appendChild(icon); } } catch { const icon=document.createElement('div'); icon.style.fontSize='60px'; icon.textContent=item.icon || '✨'; slide.appendChild(icon); }
+    } else { const icon = document.createElement('div'); icon.style.fontSize='60px'; icon.textContent = item.icon || '✨'; slide.appendChild(icon); }
+    host.appendChild(slide);
+  });
+  if(!host.children.length){ const empty=document.createElement('div'); empty.className='slide-item active slide-1'; empty.innerHTML='<div class="slide-content"><span class="slide-badge">GLOWLIO</span><h2>অ্যাডমিন প্যানেল থেকে পোস্টার যোগ করুন</h2><p>আপনার অফার এখানে দেখাবে।</p></div><div style="font-size:60px">🧴</div>'; host.appendChild(empty); }
+  startBannerRotation();
+}
+
+/* ক্যাটাগরি সার্কেল রেন্ডার */
+function renderCategoryCircles(){
+  const container = $('categoryCircleGrid');
+  container.replaceChildren();
+  categoriesList.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'circle-cat-item';
+    div.onclick = () => filterByCat(c.name);
+    const icon = document.createElement('div'); icon.className='circle-thumb';
+    const imageUrl=safeImageUrl(c.image_url);
+    if(imageUrl){const img=document.createElement('img');img.src=imageUrl;img.alt=c.name;img.loading='lazy';icon.appendChild(img);}
+    else icon.textContent=c.icon||categoryIcon(c.name);
+    const label = document.createElement('span'); label.textContent=c.name;
+    div.append(icon,label);
+    container.appendChild(div);
+  });
+}
+
+function renderFooterCategories(){
+  const host=$('footerCategoryList');host.replaceChildren();
+  categoriesList.forEach(category=>{
+    const item=document.createElement('li'),link=document.createElement('a');
+    link.href='#productsGridSec';link.textContent=category.name;
+    link.onclick=event=>{event.preventDefault();navigatePage('home');filterByCat(category.name);};
+    item.appendChild(link);host.appendChild(item);
+  });
+}
+
+function renderFooterHelpLinks(settings){
+  const host=$('footerHelpList');host.replaceChildren();
+  const fallbackLabels=["Track your order","How to place an order","Delivery Details","Returns & Refunds"],fallbackTargets=["#track","#home","#home","#home"];
+  for(let i=1;i<=4;i++){
+    const label=settings?.[`footer_help_${i}_label`]||fallbackLabels[i-1],target=settings?.[`footer_help_${i}_url`]||fallbackTargets[i-1];if(!label||!target)continue;
+    const item=document.createElement('li'),link=document.createElement('a');link.textContent=label;
+    if(target==='#track'||target==='#home'||target==='#about'||target==='#products'){
+      link.href=target;link.onclick=event=>{event.preventDefault();if(target==='#track')navigatePage('track');else{navigatePage('home');if(target==='#products')scrollToProducts();}if(target==='#about')navigatePage('about');};
+    }else{try{const url=new URL(target);if(url.protocol==='https:'){link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';}else continue;}catch{continue;}}
+    item.appendChild(link);host.appendChild(item);
   }
-  if(!supabaseClient){ toast("ডেটাবেস সংযোগ হয়নি। পরে আবার চেষ্টা করুন।"); return; }
-  const lines = fromCart ? Object.values(cart) : [{p:products[cur],q:currentOrderQty}];
-  const items = lines.map(({p,q}) => ({product_id:p.id, quantity:q, pack:"standard"}));
-  const submitButton = document.querySelector("#directOrderForm button[type='submit']");
-  submitButton.disabled = true;
+}
+
+function renderTrustFeatures(rows){
+  const host=$('trustFeaturesGrid');host.replaceChildren();
+  (rows||[]).filter(item=>item.is_active).slice(0,4).forEach(item=>{
+    const card=document.createElement('div');card.className='trust-item';
+    const icon=document.createElement('span');icon.className='icon';icon.textContent=item.icon||'✨';
+    const text=document.createElement('div'),title=document.createElement('h4'),description=document.createElement('p');
+    title.textContent=item.title;description.textContent=item.description||'';text.append(title,description);card.append(icon,text);host.appendChild(card);
+  });
+}
+
+function openWishlistModal(){
+  const modal=$('wishlistModal'), host=$('wishlistItems');
+  host.replaceChildren();
+  const saved=products.filter(p=>wishlistIds.includes(String(p.id)));
+  if(!saved.length){host.textContent='আপনার পছন্দের তালিকায় এখনো কোনো পণ্য নেই।';}
+  saved.forEach(p=>{
+    const row=document.createElement('div'); row.className='wishlist-row';
+    const title=document.createElement('button'); title.type='button'; title.className='wishlist-title'; title.textContent=p.name; title.onclick=()=>{closeWishlistModal();goToOrderPage(products.indexOf(p),false);};
+    const remove=document.createElement('button'); remove.type='button'; remove.className='wishlist-remove'; remove.textContent='বাদ দিন'; remove.onclick=()=>{wishlistIds=wishlistIds.filter(id=>id!==String(p.id));localStorage.setItem('glowlio-wishlist',JSON.stringify(wishlistIds));openWishlistModal();};
+    row.append(title,remove);host.append(row);
+  });
+  modal.classList.add('on');
+}
+function closeWishlistModal(){$('wishlistModal').classList.remove('on');}
+function toggleWishlist(id){
+  const key=String(id); wishlistIds=wishlistIds.includes(key)?wishlistIds.filter(item=>item!==key):[...wishlistIds,key];
+  localStorage.setItem('glowlio-wishlist',JSON.stringify(wishlistIds));
+  toast(wishlistIds.includes(key)?'পছন্দের তালিকায় যোগ হয়েছে ♥':'পছন্দের তালিকা থেকে সরানো হয়েছে');
+}
+
+function filterByCat(catName){
+  currentCatFilter = catName;
+  $('currentCatLabel').innerText = catName === 'সব' ? 'সব ক্যাটাগরি' : catName;
+  renderHomeGrid();
+  scrollToProducts();
+}
+
+/* ======================================================== */
+/* পেজ ১: হোম পেজ গ্রিড
+   (যেকোনো ছবিতে, নামে বা অর্ডার নাও বাটনে চাপলে অন্য পেজে যাবে) */
+/* ======================================================== */
+function renderHomeGrid(){
+  const grid = $('homeProductGrid');
+  grid.innerHTML = '';
+  if(!products.length){grid.textContent='এখনো কোনো পণ্য প্রকাশিত হয়নি। অ্যাডমিন প্যানেল থেকে পণ্য প্রকাশ করলে এখানে দেখা যাবে।';return;}
+  products.forEach((p, index) => {
+    if(currentCatFilter !== 'সব' && !p.category.includes(currentCatFilter)) return;
+    const card = document.createElement('article');
+    card.className = 'pc';
+    card.innerHTML = `
+      ${p.discount ? `<span class="discount-tag">${bn(p.discount)}% OFF</span>` : ''}
+      <!-- ছবিতে চাপ দিলে আলাদা অর্ডার পেজে নিয়ে যাবে -->
+      <div class="pi" onclick="goToOrderPage(${index}, false)">
+        <img src="${escapeHtml(safeImageUrl(p.image))}" alt="${escapeHtml(p.name)}" loading="lazy">
+      </div>
+      <!-- টাইটেলে চাপ দিলেও আলাদা অর্ডার পেজে নিয়ে যাবে -->
+      <h4 onclick="goToOrderPage(${index}, false)">${escapeHtml(p.name)}</h4>
+      <div class="pp">
+        <b>${taka(p.priceNum)}</b>
+        <s>${escapeHtml(p.oldPrice || '')}</s>
+      </div>
+      <div class="card-dual-actions">
+        <!-- 'এখনই অর্ডার করুন' বাটনে চাপ দিলেও অন্য পেজে নিয়ে যাবে এবং পপ-আপ আসবে -->
+        <button class="btn-red-order" onclick="goToOrderPage(${index}, true)">এখনই অর্ডার করুন</button>
+        <button class="btn-red-cart" onclick="addToCartDirect(${index})">কার্টে যোগ</button>
+      </div>
+      <button class="wishlist-card-btn" type="button" onclick="toggleWishlist('${escapeHtml(p.id)}')">${wishlistIds.includes(String(p.id))?'♥ পছন্দে আছে':'♡ পছন্দে রাখুন'}</button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// অন্য পেজে নিয়ে যাওয়ার মূল ফাংশন
+function goToOrderPage(index, triggerPopup){
+  curIndex = index;
+  navigatePage('order-page'); // পুরো হোম পেজ বন্ধ হয়ে অন্য অর্ডার পেজ ওপেন হবে
+  if(triggerPopup){
+    openOrderModalForCurrent(); // এরপরে পপ-আপ আসবে
+  }
+}
+
+/* ======================================================== */
+/* পেজ ২: আলাদা “অর্ডার পেজ”
+   (ইমেজ, প্রাইস, দুটি লাল বাটন, ডেসক্রিপশন, রিভিউ ও বাকি প্রোডাক্ট) */
+/* ======================================================== */
+function renderDedicatedOrderPage(){
+  const p = products[curIndex];
+  if(!p) return;
+  // ১. ইমেজ
+  $('orderPageImg').src = p.image;
+  $('orderPageCat').innerText = p.category || 'স্কিন কেয়ার';
+  $('orderPageTitle').innerText = p.name;
+  
+  // ২. প্রাইস
+  $('orderPagePrice').innerText = taka(p.priceNum);
+  $('orderPageOldPrice').innerText = p.oldPrice || '';
+  $('orderPageDiscount').innerText = `${bn(p.discount || 20)}% ছাড়`;
+
+  // ৩. ডেসক্রিপশন
+  $('orderPageDesc').innerText = p.desc;
+  const wishButton=$('orderWishlistButton'); if(wishButton){wishButton.textContent=wishlistIds.includes(String(p.id))?'♥ পছন্দে আছে':'♡ পছন্দের তালিকায় রাখুন';wishButton.onclick=()=>{toggleWishlist(p.id);wishButton.textContent=wishlistIds.includes(String(p.id))?'♥ পছন্দে আছে':'♡ পছন্দের তালিকায় রাখুন';};}
+
+  // ৪. কাস্টমার রিভিউ ও মতামত
+  renderOrderReviews(p);
+
+  // ৫. নিচে বাকি সব প্রোডাক্টের রিকমেন্ডেশন
+  renderRecommendations();
+}
+
+async function renderOrderReviews(p){
+  const track = $('orderReviewsTrack');
+  track.replaceChildren();
+  track.textContent='রিভিউ লোড হচ্ছে…';
+  if(!supabaseClient){ track.textContent='রিভিউ সংযোগ পাওয়া যায়নি।'; return; }
+  const {data,error:reviewsError} = await supabaseClient.from('reviews').select('customer_name,rating,comment,created_at').eq('product_id',p.id).eq('is_approved',true).order('created_at',{ascending:false}).limit(30);
+  if(products[curIndex]?.id !== p.id) return;
+  track.replaceChildren();
+  const revs = data || [];
+  if(reviewsError){ track.textContent='রিভিউ লোড করা যায়নি।'; console.error(reviewsError); return; }
+  if(!revs.length){
+    track.textContent='এই প্রোডাক্টে এখনো কোনো অনুমোদিত রিভিউ নেই। আপনি প্রথম মতামত দিন!';
+    $('orderAvgRating').innerText = 'এখনো রিভিউ নেই';
+    return;
+  }
+  const avg = (revs.reduce((s, r) => s + Number(r.rating), 0) / revs.length).toFixed(1);
+  $('orderAvgRating').innerText = `★ ${avg} / 5 (${revs.length} রিভিউ)`;
+
+  revs.forEach(r => {
+    const card = document.createElement('div');
+    card.className = 'rev-card';
+    card.innerHTML = `
+      <div class="rev-user">
+        <span></span>
+        <span class="rev-stars"></span>
+      </div>
+      <div class="rev-text"></div>
+    `;
+    card.querySelector('.rev-user span:first-child').textContent=r.customer_name;
+    card.querySelector('.rev-stars').textContent='★'.repeat(Math.max(1,Math.min(5,Number(r.rating))));
+    card.querySelector('.rev-text').textContent='“'+r.comment+'”';
+    track.appendChild(card);
+  });
+}
+
+async function handleReviewSubmit(e){
+  e.preventDefault();
+  const author = $('revName').value.trim();
+  const stars = parseInt($('revStars').value);
+  const comment = $('revComment').value.trim();
+  const product=products[curIndex];
+  if(!supabaseClient || !product) return toast('রিভিউ সেবা এখন পাওয়া যাচ্ছে না।');
+  const {error}=await supabaseClient.from('reviews').insert({product_id:product.id,customer_name:author,rating:stars,comment});
+  if(error){ console.error(error); return toast('রিভিউ জমা হয়নি। Supabase policy যাচাই করুন।'); }
+  toast("রিভিউ জমা হয়েছে। অনুমোদনের পর দেখা যাবে।");
+  $('revName').value = '';
+  $('revComment').value = '';
+}
+
+function renderRecommendations(){
+  const grid = $('recommendGrid');
+  grid.innerHTML = '';
+  products.forEach((p, idx) => {
+    if(idx === curIndex) return; // বর্তমান প্রোডাক্টটি বাদে বাকিগুলো
+    const card = document.createElement('article');
+    card.className = 'pc';
+    card.innerHTML = `
+      ${p.discount ? `<span class="discount-tag">${bn(p.discount)}% OFF</span>` : ''}
+      <div class="pi" onclick="goToOrderPage(${idx}, false)">
+        <img src="${escapeHtml(safeImageUrl(p.image))}" alt="${escapeHtml(p.name)}" loading="lazy">
+      </div>
+      <h4 onclick="goToOrderPage(${idx}, false)">${escapeHtml(p.name)}</h4>
+      <div class="pp"><b>${taka(p.priceNum)}</b><s>${escapeHtml(p.oldPrice || '')}</s></div>
+      <div class="card-dual-actions">
+        <button class="btn-red-order" onclick="goToOrderPage(${idx}, true)">এখনই অর্ডার করুন</button>
+        <button class="btn-red-cart" onclick="addToCartDirect(${idx})">কার্টে যোগ</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+/* ======================================================== */
+/* পেজ ৩: নতুন ব্লগ পেজ */
+/* ======================================================== */
+function renderBlogGrid(){
+  const container = $('blogsContainer');
+  container.replaceChildren();
+  if(!blogPosts.length){ container.textContent='এখনো কোনো ব্লগ প্রকাশিত হয়নি।'; return; }
+  blogPosts.forEach(b => {
+    const card = document.createElement('div');
+    card.className = 'blog-card';
+    const image=document.createElement('div'); image.className='blog-card-img'; image.textContent=b.icon || '📖';
+    const body=document.createElement('div'); body.className='blog-card-body';
+    const tag=document.createElement('span'); tag.className='blog-tag'; tag.textContent=b.tag || 'GLOWLIO';
+    const title=document.createElement('h3'); title.textContent=b.title;
+    const excerpt=document.createElement('p'); excerpt.textContent=b.excerpt || '';
+    const link=document.createElement('button'); link.type='button'; link.textContent='পুরো ব্লগ পড়ুন ➔'; link.style.cssText='color:var(--btn-red);font-weight:700;font-size:13.5px;margin-top:6px;text-align:left'; link.onclick=()=>openBlog(b.id);
+    body.append(tag,title,excerpt,link); card.append(image,body);
+    container.appendChild(card);
+  });
+}
+
+function openBlog(id){
+  currentBlogPost=blogPosts.find(post=>String(post.id)===String(id)); if(!currentBlogPost) return;
+  $('blogModalTitle').textContent=currentBlogPost.title; $('blogModalBody').textContent=currentBlogPost.content || currentBlogPost.excerpt || '';
+  $('blogModal').classList.add('on');
+}
+function closeBlogModal(){ $('blogModal').classList.remove('on'); }
+
+/* ======================================================== */
+/* অর্ডার পপ-আপ মডাল (+ / - কোয়ান্টিটি কাউন্টার সহ) */
+/* ======================================================== */
+function openOrderModalForCurrent(){
+  currentQty = 1;
+  const p = products[curIndex];
+  if(!p) return;
+  currentOrderLines = [{p,q:currentQty}];
+  checkoutFromCartFlag = false;
+  $('orderQtyVal').parentElement.style.display='flex';
+  $('modalProdTitle').innerText = p.name;
+  $('modalProdPrice').innerText = `মূল্য: ${taka(p.priceNum)}`;
+  $('orderQtyVal').innerText = '১';
+  updateModalTotals();
+  $('orderModal').classList.add('on');
+}
+
+function closeOrderModal(){
+  $('orderModal').classList.remove('on');
+}
+
+function changeOrderQty(delta){
+  currentQty += delta;
+  if(currentQty < 1) currentQty = 1;
+  if(!checkoutFromCartFlag && currentOrderLines.length===1) currentOrderLines[0].q=currentQty;
+  $('orderQtyVal').innerText = bn(currentQty);
+  updateModalTotals();
+}
+
+function updateModalTotals(){
+  const lines=currentOrderLines.length ? currentOrderLines : (products[curIndex] ? [{p:products[curIndex],q:currentQty}] : []);
+  const sub = lines.reduce((sum,line)=>sum + line.p.priceNum*line.q,0);
+  const count = lines.reduce((sum,line)=>sum+line.q,0);
+  $('sumQty').innerText = `${bn(count)} টি`;
+  $('sumSubTotal').innerText = taka(sub);
+  $('sumGrandTotal').innerText = taka(sub + DELIVERY);
+  document.querySelectorAll('#orderModal .sum > div:nth-child(3) span:last-child').forEach(el=>el.textContent=taka(DELIVERY));
+}
+
+// সরাসরি সার্ভার ডাটাবেজে অর্ডার সাবমিশন
+async function submitFinalOrder(e){
+  e.preventDefault();
+  const name = $('custName').value.trim();
+  const phone = toEn($('custPhone').value).replace(/[\s-]/g,"");
+  const address = `${$('custAddr').value.trim()}, ${$('custCity').value.trim()}, ${$('custDiv').value}`;
+
+  if(!/^(\+?88)?01[3-9]\d{8}$/.test(phone)){
+    toast("সঠিক মোবাইল নম্বর দিন (১১ ডিজিট)");
+    return;
+  }
+
+  const lines=currentOrderLines.length ? currentOrderLines : (products[curIndex] ? [{p:products[curIndex],q:currentQty}] : []);
+  if(!supabaseClient || !lines.length || lines.some(line=>!line.p)) return toast('ডেটাবেস সংযোগ হয়নি বা কার্টে পণ্য নেই।');
+  const submitButton=$('finalOrderForm').querySelector('button[type="submit"]'); submitButton.disabled=true;
   try {
-    const {data,error} = await supabaseClient.rpc("create_store_order", {
-      p_customer_name:name, p_phone:phone, p_address:address, p_items:items
+    const {data,error}=await supabaseClient.rpc('create_store_order',{
+      p_customer_name:name,p_phone:phone,p_address:address,
+      p_items:lines.map(line=>({product_id:line.p.id,quantity:line.q,pack:'standard'}))
     });
     if(error) throw error;
-    const result = Array.isArray(data) ? data[0] : data;
-    if(!result?.order_number) throw new Error("অর্ডার নম্বর পাওয়া যায়নি");
-    if(fromCart){ cart = {}; $("badge").textContent = "০"; }
-    $("orderBody").innerHTML = '<div class="done"><b>🎉</b><h3>ধন্যবাদ! অর্ডার গ্রহণ করা হয়েছে</h3><p style="color:#555;margin:8px 0 16px;line-height:1.7">আপনার ট্র্যাকিং আইডি: <strong>' + String(result.order_number) + '</strong><br>আমাদের প্রতিনিধি শীঘ্রই যোগাযোগ করবেন।</p><button class="ok" type="button" onclick="closeAll()">ঠিক আছে</button></div>';
-    $("directOrderForm")?.reset();
-  } catch(error) {
-    console.error("Order submission failed:", error);
-    toast("অর্ডার জমা হয়নি। সংযোগ বা তথ্য পরীক্ষা করে আবার চেষ্টা করুন।");
-    submitButton.disabled = false;
-  }
+    const order=Array.isArray(data)?data[0]:data;
+    if(!order?.order_number) throw new Error('Order number missing');
+    if(checkoutFromCartFlag) cart={};
+    updateCartBadge(); closeOrderModal(); $('finalOrderForm').reset();
+    currentOrderLines=[]; checkoutFromCartFlag=false;
+    alert(`🎉 ধন্যবাদ ${name}!\nআপনার অর্ডারটি গ্রহণ করা হয়েছে।\nট্র্যাকিং নম্বর: ${order.order_number}\nমোট: ${taka(Number(order.total_amount))}`);
+    navigatePage('home');
+  } catch(err) { console.error('Order submit failed:',err); toast('অর্ডার জমা হয়নি। Supabase সংযোগ যাচাই করুন।'); }
+  finally { submitButton.disabled=false; }
 }
 
-/* অর্ডার ট্র্যাকিং ও ইনফো মডাল */
-window.openTrackModal = () => {
-  $("trackResultBox").innerHTML = "";
-  $("trackInput").value = "";
-  $("trackM").classList.add("on");
+/* কার্ট ফাংশন */
+function addToCartDirect(index){
+  const p = products[index];
+  if(cart[p.id]) cart[p.id].q += 1;
+  else cart[p.id] = {p, q: 1};
+  updateCartBadge();
+  toast(`"${p.name}" ব্যাগে যোগ হয়েছে ✓`);
+}
+
+function addCurrentToCart(){
+  addToCartDirect(curIndex);
+}
+
+function updateCartBadge(){
+  const count = Object.values(cart).reduce((a, b) => a + b.q, 0);
+  $('badge').innerText = bn(count);
+}
+
+function openCartModal(){
+  renderCartModal();
+  $('cartModal').classList.add('on');
+}
+
+function closeCartModal(){
+  $('cartModal').classList.remove('on');
+}
+
+function renderCartModal(){
+  const container = $('cartListContainer');
+  const items = Object.values(cart);
+  container.innerHTML = '';
+
+  if(!items.length){
+    container.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:30px;">আপনার ব্যাগ বর্তমানে খালি আছে।</div>';
+    $('cartSumBox').style.display = 'none';
+    $('cartCheckoutBtn').style.display = 'none';
+    return;
+  }
+
+  items.forEach(({p, q}) => {
+    const div = document.createElement('div');
+    div.style.cssText = "display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color);";
+    div.innerHTML = `
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="${escapeHtml(safeImageUrl(p.image))}" alt="${escapeHtml(p.name)}" style="width:40px;height:40px;object-fit:contain;">
+        <div>
+          <strong style="font-size:14px;">${escapeHtml(p.name)}</strong>
+          <div style="font-size:12.5px;color:var(--text-muted);">${taka(p.priceNum)} × ${bn(q)}</div>
+        </div>
+      </div>
+      <div class="order-counter-btn">
+        <button onclick="changeCartModalItem(${p.id}, -1)">−</button>
+        <span>${bn(q)}</span>
+        <button onclick="changeCartModalItem(${p.id}, 1)">+</button>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+
+  const sub = items.reduce((s, {p, q}) => s + p.priceNum * q, 0);
+  $('cartSub').innerText = taka(sub);
+  $('cartGrand').innerText = taka(sub + DELIVERY);
+  document.querySelectorAll('#cartModal .sum > div:nth-child(2) span:last-child').forEach(el=>el.textContent=taka(DELIVERY));
+  $('cartSumBox').style.display = 'block';
+  $('cartCheckoutBtn').style.display = 'block';
+}
+
+window.changeCartModalItem = (id, delta) => {
+  if(cart[id]){
+    cart[id].q += delta;
+    if(cart[id].q <= 0) delete cart[id];
+    updateCartBadge();
+    renderCartModal();
+  }
 };
 
+function checkoutFromCart(){
+  closeCartModal();
+  currentOrderLines=Object.values(cart).map(line=>({p:line.p,q:line.q}));
+  if(!currentOrderLines.length) return;
+  checkoutFromCartFlag=true;
+  $('orderQtyVal').parentElement.style.display='none';
+  $('modalProdTitle').innerText=currentOrderLines.map(line=>line.p.name+' × '+line.q).join(', ');
+  $('modalProdPrice').innerText='কার্টের পণ্য';
+  currentQty=1; updateModalTotals(); $('orderModal').classList.add('on');
+}
+
+/* অর্ডার ট্র্যাকিং */
 async function handleTrackOrder(){
-  $("trackResultBox").innerHTML = '<div style="color:#555;text-align:center;">অর্ডার ট্র্যাকিং এই সাইটে এখনো যুক্ত করা হয়নি। সহায়তার জন্য যোগাযোগ করুন।</div>';
-}
-
-window.showModalInfo = (title, content) => {
-  $("cartH").textContent = title;
-  $("cartBody").innerHTML = `<div style="font-size:14px;line-height:1.8;color:#333;padding:10px 0;">${content}</div>`;
-  $("cartM").classList.add("on");
-};
-
-// ন্যাভবার লিংকস
-document.querySelectorAll(".nav-pill button").forEach(b => b.onclick = () => {
-  const n = b.dataset.n;
-  document.querySelectorAll(".nav-pill button").forEach(x => x.classList.remove("on"));
-  b.classList.add("on");
-  if(n === "p") scrollTo({top:0, behavior:"smooth"});
-  else if(n === "all") $("shop").scrollIntoView({behavior:"smooth"});
-  else if(n === "reviews") $("reviewsSec").scrollIntoView({behavior:"smooth"});
-  else if(n === "about") $("footerAbout").scrollIntoView({behavior:"smooth"});
-});
-
-// ডাটাবেস থেকে প্রোডাক্ট লোড
-async function loadData(){
-  try{
-    const [{data:rows,error:productsError},{data:settings,error:settingsError}] = await Promise.all([
-      supabaseClient.from("products").select("*").eq("is_published",true).eq("in_stock",true).order("created_at",{ascending:false}),
-      supabaseClient.from("site_settings").select("*").eq("id","store").maybeSingle()
-    ]);
-    if(productsError) throw productsError;
-    if(settingsError) console.warn("Store settings could not be loaded:",settingsError);
-    if(settings && settings.delivery_charge !== null && settings.delivery_charge !== undefined) DELIVERY = Number(settings.delivery_charge) || DELIVERY;
-    products = (rows || []).map(row => {
-      const product = productFromRow(row);
-      const price = Number(product.priceNum) || 0;
-      const colors = String(product.bgGradient || "").match(/#[0-9a-fA-F]{3,8}/g) || [];
-      return {id:product.id,name:product.name || "",tag:product.tag || "",desc:product.desc || "",price,old:parseInt(toEn(product.oldPrice)) || Math.round(price*1.25),category:product.category || "স্কিন কেয়ার",c1:colors[0] || "#4a121a",c2:colors[1] || "#0d080a",image:product.image || "",reviews:[]};
-    });
-    CATS = [...new Set(products.map(p => p.category).filter(Boolean))];
-    renderCats(); renderGrid();
-    if(products.length){
-      $("buy").disabled = false; $("add").disabled = false; $("next").disabled = false; $("prev").disabled = false;
-      fill(products[0]);
-    } else {
-      $("title").textContent = "এখনো কোনো প্রোডাক্ট প্রকাশিত হয়নি";
-      $("desc").textContent = "অ্যাডমিন প্যানেল থেকে প্রোডাক্ট যোগ করে প্রকাশ করুন।";
-      $("catl").textContent = "Glowlio"; $("price").textContent = "৳ ০"; $("old").textContent = ""; $("save").textContent = ""; $("vis").replaceChildren();
-      $("buy").disabled = true; $("add").disabled = true; $("next").disabled = true; $("prev").disabled = true;
-    }
-  }catch(error){
-    console.error("Storefront load failed:",error);
-    $("title").textContent = "প্রোডাক্ট লোড করা যায়নি";
-    $("desc").textContent = "Supabase সংযোগ বা অনুমতি পরীক্ষা করুন।";
-    renderCats(); renderGrid();
+  const query = $('trackInput').value.trim();
+  const phone=toEn($('trackPhone').value).replace(/[\s-]/g,'');
+  if(!query || !phone) return toast("অর্ডার নম্বর ও মোবাইল নম্বর দিন");
+  $('trackResultBox').innerHTML = '<div style="color:var(--text-muted);text-align:center;">সার্চ হচ্ছে...</div>';
+  try {
+    if(!supabaseClient) throw new Error('Supabase missing');
+    const {data,error}=await supabaseClient.rpc('track_store_order',{p_order_number:query,p_phone:phone});
+    if(error) throw error;
+    const order=Array.isArray(data)?data[0]:data;
+    if(order){ $('trackResultBox').innerHTML=`<div style="background:#f8fafc;padding:16px;border-radius:14px;font-size:14px;border:1px solid var(--border-color);border-left:5px solid #10b981;margin-top:10px;"><div><strong>অর্ডার আইডি:</strong> ${escapeHtml(order.order_number)}</div><div style="margin-top:6px"><strong>মোট:</strong> ${taka(Number(order.total_amount))}</div><div style="margin-top:6px"><strong>বর্তমান অবস্থা:</strong> ${escapeHtml(order.status)}</div><div style="margin-top:6px"><strong>তারিখ:</strong> ${new Date(order.created_at).toLocaleDateString('bn-BD')}</div></div>`; }
+    else $('trackResultBox').textContent='এই অর্ডার নম্বর ও ফোন নম্বরের মিল পাওয়া যায়নি।';
+  } catch(e) {
+    console.error('Order tracking failed:',e);
+    $('trackResultBox').innerHTML = '<div style="color:var(--btn-red);text-align:center;font-size:13px;margin-top:10px;">তথ্য লোড করা সম্ভব হয়নি।</div>';
   }
 }
-import("./supabase-client.js").then((client) => { supabaseClient = client.supabase; productFromRow = client.productFromRow; loadData(); }).catch(error => {
-  console.error("Supabase client failed to load:",error);
-  $("title").textContent = "ডেটাবেস সংযোগ হয়নি";
-  $("desc").textContent = "Supabase client ফাইলটি সাইটে আছে কি না পরীক্ষা করুন।";
+
+/* সার্চ */
+const q = $('q'), drop = $('drop');
+q.addEventListener('input', () => {
+  const v = q.value.toLowerCase().trim();
+  drop.innerHTML = "";
+  const m = v ? products.filter(p => p.name.toLowerCase().includes(v) || p.tag.toLowerCase().includes(v)) : [];
+  drop.style.display = m.length ? "block" : "none";
+  m.forEach(p => {
+    const idx = products.findIndex(x => x.id === p.id);
+    const li = document.createElement("li");
+    li.textContent = `${p.name} (${taka(p.priceNum)})`;
+    li.onclick = () => {
+      goToOrderPage(idx, false);
+      q.value = "";
+      drop.style.display = "none";
+    };
+    drop.appendChild(li);
+  });
 });
+
+function handleSearchClick(){
+  if(q.value.trim()){
+    filterByCat(q.value.trim());
+  }
+}
+
+document.addEventListener('click', e => {
+  if(!e.target.closest('.search-wrapper-ogerio')) drop.style.display = 'none';
+});
+
+function toast(m){
+  const t = $('toast');
+  t.textContent = m;
+  t.classList.add('on');
+  setTimeout(() => t.classList.remove('on'), 2500);
+}
+
+function applySiteSettings(settings){
+  siteSettings=settings||{};
+  DELIVERY=Number(siteSettings.delivery_charge??70);
+  const brand=siteSettings.brand_name||'GLOWLIO';
+  document.title=`${brand} – প্রিমিয়াম অথেনটিক স্কিনকেয়ার শপ`;
+  const setText=(id,value)=>{if(value&&$(id))$(id).textContent=value;};
+  setText('aboutHeading',siteSettings.about_heading);setText('aboutOutletHeading',siteSettings.about_outlet_heading);setText('aboutSocialHeading',siteSettings.about_social_heading);
+  setText('footerCategoryHeading',siteSettings.footer_category_heading);setText('footerHelpHeading',siteSettings.footer_help_heading);setText('footerOutletHeading',siteSettings.footer_outlet_heading);
+  setText('footerCopyright',siteSettings.footer_copyright);setText('footerPaymentText',siteSettings.payment_text);
+  renderFooterHelpLinks(siteSettings);
+  const logoUrl=siteSettings.logo_url;
+  if(logoUrl && /^https:\/\//i.test(logoUrl)){
+    $('mainGlowlioLogo').src=logoUrl; $('footerGlowlioLogo').src=logoUrl;
+  }
+  const about=siteSettings.about_text; if(about) $('aboutText').textContent=about;
+  if(siteSettings.outlet_address) $('outletAddress').textContent=siteSettings.outlet_address;
+  $('footerNotice').textContent=siteSettings.footer_notice||'আপনার ত্বকের যত্নে নির্ভরযোগ্য সঙ্গী।';
+  if(siteSettings.support_phone||siteSettings.support_email){$('aboutContact').textContent=`📞 হেল্পলাইন: ${siteSettings.support_phone||'—'} | ✉ ইমেইল: ${siteSettings.support_email||'—'}`;}
+  if(siteSettings.support_phone)$('footerPhone').textContent='📞 হেল্পলাইন: '+siteSettings.support_phone;
+  if(siteSettings.support_email) $('footerEmail').textContent='✉ ইমেইল: '+siteSettings.support_email;
+  [['fbIconImg',siteSettings.facebook_icon_url],['fbFooterImg',siteSettings.facebook_icon_url],['instaIconImg',siteSettings.instagram_icon_url],['instaFooterImg',siteSettings.instagram_icon_url],['msgIconImg',siteSettings.messenger_icon_url],['msgFooterImg',siteSettings.messenger_icon_url],['waIconImg',siteSettings.whatsapp_icon_url],['waFooterImg',siteSettings.whatsapp_icon_url]].forEach(([id,url])=>{if(url&&/^https:\/\//i.test(url))$(id).src=url;});
+  const setLink=(id,value,fallback)=>{const el=$(id);if(!el)return;const raw=value||fallback;try{const u=new URL(raw);el.href=['https:','http:'].includes(u.protocol)?u.href:'#';}catch{el.href='#';}};
+  [['fbAboutLink',siteSettings.facebook_url,'https://facebook.com'],['fbFooterLink',siteSettings.facebook_url,'https://facebook.com'],['instaAboutLink',siteSettings.instagram_url,'https://instagram.com'],['instaFooterLink',siteSettings.instagram_url,'https://instagram.com'],['msgAboutLink',siteSettings.messenger_url,'https://m.me/yourpage'],['msgFooterLink',siteSettings.messenger_url,'https://m.me/yourpage']].forEach(([id,value,fallback])=>setLink(id,value,fallback));
+  const wa=(siteSettings.whatsapp_number||siteSettings.support_phone||'8801580600964').replace(/\D/g,'');
+  const waUrl=siteSettings.whatsapp_url||`https://wa.me/${wa}`;
+  setLink('waAboutLink',waUrl,'https://wa.me/8801580600964');setLink('waFooterLink',waUrl,'https://wa.me/8801580600964');
+}
+
+function categoryIcon(name){
+  const text=String(name||'').toLowerCase();
+  if(/make|মেকআপ/.test(text))return '💄'; if(/clean|wash|face|ফেস|ক্লিন/.test(text))return '🫧';
+  if(/serum|সিরাম/.test(text))return '🧪'; if(/toner|mist|টোনার/.test(text))return '🌸'; return '✨';
+}
+
+/* Supabase থেকে স্টোরফ্রন্টের সব প্রকাশিত তথ্য পড়া */
+async function loadData(){
+  const {supabase:client,productFromRow:mapProduct}=await import('./supabase-client.js');
+  supabaseClient=client; productFromRow=mapProduct;
+  const settled=await Promise.allSettled([
+    supabaseClient.from('products').select('*').eq('is_published',true).eq('in_stock',true).order('created_at',{ascending:false}),
+    supabaseClient.from('site_settings').select('*').eq('id','store').maybeSingle(),
+    supabaseClient.from('site_banners').select('*').eq('is_active',true).order('sort_order',{ascending:true}),
+    supabaseClient.from('blog_posts').select('*').eq('is_published',true).order('created_at',{ascending:false}),
+    supabaseClient.from('site_categories').select('*').eq('is_active',true).order('sort_order',{ascending:true}),
+    supabaseClient.from('site_trust_features').select('*').eq('is_active',true).order('sort_order',{ascending:true}).limit(4)
+  ]);
+  const result=(i)=>settled[i].status==='fulfilled'?settled[i].value:{data:null,error:settled[i].reason};
+  const productsResult=result(0); if(productsResult.error)console.error('Products load failed',productsResult.error);
+  products=(productsResult.data||[]).map(row=>{const p=productFromRow(row),price=Number(p.priceNum)||0,old=Number(String(p.oldPrice||'').replace(/[^\d.]/g,''))||0;return {...p,tag:p.tag||'',category:p.category||'স্কিন কেয়ার',discount:old>price?Math.round((old-price)*100/old):0,oldPrice:old?taka(old):''};});
+  const settingsResult=result(1); if(settingsResult.error)console.error('Settings load failed',settingsResult.error); applySiteSettings(settingsResult.data||{});
+  const bannersResult=result(2); if(bannersResult.error)console.error('Banners load failed',bannersResult.error); renderBannerSlides(bannersResult.data||[]);
+  const blogResult=result(3); if(blogResult.error)console.error('Blog load failed',blogResult.error); blogPosts=blogResult.data||[]; renderBlogGrid();
+  const categoryResult=result(4); if(categoryResult.error)console.error('Categories load failed',categoryResult.error);
+  categoriesList=categoryResult.error?[...new Set(products.map(p=>p.category).filter(Boolean))].map(name=>({name,icon:categoryIcon(name)})):(categoryResult.data||[]);
+  renderCategoryCircles();renderFooterCategories();renderHomeGrid();updateCartBadge();
+  const featureResult=result(5);if(featureResult.error)console.error('Trust cards load failed',featureResult.error);trustFeatures=featureResult.data||[];renderTrustFeatures(trustFeatures);
+}
+loadData().catch(error=>{console.error('Storefront initialization failed',error);$('homeProductGrid').textContent='ওয়েবসাইটের তথ্য লোড হয়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।';renderCategoryCircles();renderFooterCategories();renderTrustFeatures([]);renderBannerSlides([]);});
 </script>
 </body>
 </html>

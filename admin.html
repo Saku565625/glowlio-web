@@ -7,11 +7,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin:0; padding:0; box-sizing:border-box; font-family:'Hind Siliguri', sans-serif; }
-        body { background:#f4f6f9; color:#2d3436; min-height:100vh; display:flex; }
+        body { background:#fff7f8; color:#2d3436; min-height:100vh; display:flex; }
         aside { width:260px; background:#1e272e; color:#fff; padding:24px 18px; display:flex; flex-direction:column; justify-content:space-between; }
         .brand-heading { font-size:19px; font-weight:700; padding-bottom:20px; border-bottom:1px solid rgba(255,255,255,0.1); margin-bottom:20px; }
         .nav-link { display:block; padding:12px 14px; color:#d2dae2; text-decoration:none; border-radius:8px; margin-bottom:8px; cursor:pointer; font-size:14.5px; }
-        .nav-link:hover, .nav-link.active { background:#0984e3; color:#fff; }
+        .nav-link:hover, .nav-link.active { background:#e11d48; color:#fff; }
         main { flex:1; padding:30px 40px; overflow-y:auto; height:100vh; }
         .page-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:25px; }
         .card { background:#fff; border-radius:14px; padding:25px; box-shadow:0 4px 15px rgba(0,0,0,0.04); margin-bottom:25px; }
@@ -21,9 +21,9 @@
         .form-group label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
         .form-group input, .form-group select, .form-group textarea { width:100%; padding:10px 14px; border:1px solid #ced6e0; border-radius:8px; outline:none; font-size:14px; }
         .form-row { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
-        .btn-primary { background:#0984e3; color:#fff; border:none; padding:12px 24px; border-radius:8px; cursor:pointer; font-size:14px; font-weight:600; }
+        .btn-primary { background:#e11d48; color:#fff; border:none; padding:12px 24px; border-radius:8px; cursor:pointer; font-size:14px; font-weight:600; }
         .btn-danger { background:#eb4d4b; color:#fff; border:none; padding:6px 12px; border-radius:6px; cursor:pointer; font-size:12px; }
-        .upload-dropzone { border:2px dashed #74b9ff; background:#f1f7fc; padding:25px; border-radius:10px; text-align:center; cursor:pointer; margin-bottom:15px; }
+        .upload-dropzone { border:2px dashed #fb7185; background:#fff1f2; padding:25px; border-radius:10px; text-align:center; cursor:pointer; margin-bottom:15px; }
         .preview-box { height:160px; display:flex; align-items:center; justify-content:center; background:#fafafa; border-radius:8px; margin-bottom:15px; border:1px solid #eee; }
         .preview-box img { max-height:100%; max-width:100%; object-fit:contain; }
         table { width:100%; border-collapse:collapse; font-size:13.5px; }
@@ -34,6 +34,8 @@
         .badge-done { background:#55efc4; color:#00b894; }
         .review-content { min-width:260px; max-width:520px; white-space:pre-wrap; }
         .table-wrap { overflow-x:auto; }
+        .banner-preview { width:72px;height:48px;object-fit:cover;border-radius:6px; }
+        @media(max-width:760px){body{display:block}aside{width:100%;padding:14px;position:static}aside>div{display:flex;flex-wrap:wrap;gap:4px}.brand-heading{width:100%;padding-bottom:10px;margin-bottom:8px}.nav-link{padding:8px 10px;margin:0;font-size:13px}main{height:auto;padding:18px 12px}.form-row{grid-template-columns:1fr}.card{padding:16px}.page-header{align-items:flex-start;gap:10px;flex-wrap:wrap}}
     </style>
 </head>
 <body>
@@ -44,6 +46,10 @@
             <div class="nav-link" onclick="showTab('tabAddProduct', this)">➕ নতুন প্রোডাক্ট যোগ</div>
             <div class="nav-link" onclick="showTab('tabOrders', this)">🛍️ গ্রাহকের অর্ডারসমূহ</div>
             <div class="nav-link" onclick="showTab('tabReviews', this)">⭐ গ্রাহক রিভিউ</div>
+            <div class="nav-link" onclick="showTab('tabCategories', this)">🧴 ক্যাটাগরি ও ছবি</div>
+            <div class="nav-link" onclick="showTab('tabFeatures', this)">🛡️ সেবা/বিশ্বাস কার্ড</div>
+            <div class="nav-link" onclick="showTab('tabBanners', this)">🖼️ হোমপেজ পোস্টার</div>
+            <div class="nav-link" onclick="showTab('tabBlog', this)">📝 ব্লগ ম্যানেজমেন্ট</div>
             <div class="nav-link" onclick="showTab('tabSettings', this)">🎨 ওয়েবসাইট সেটিংস</div>
         </div>
         <button class="btn-danger" onclick="logoutAdmin()" style="width:100%; padding:10px;">লগআউট</button>
@@ -101,12 +107,8 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label>ক্যাটাগরি</label>
-                            <select id="newProdCategory">
-                                <option value="Face Care">ফেস কেয়ার</option>
-                                <option value="Serum">সিরাম ও এসেন্স</option>
-                                <option value="Cleanser">ক্লিনজার ও ফেসওয়াশ</option>
-                                <option value="Toner & Mist">টোনার ও মিস্ট</option>
-                            </select>
+                            <input type="text" id="newProdCategory" list="productCategoryOptions" maxlength="80" placeholder="ক্যাটাগরি বাছুন বা লিখুন">
+                            <datalist id="productCategoryOptions"></datalist>
                         </div>
                         <div class="form-group">
                             <label>স্টুডিও ব্যাকগ্রাউন্ড লাইটিং কালার</label>
@@ -183,10 +185,90 @@
             </div>
         </div>
 
+        <!-- Categories -->
+        <div id="tabCategories" class="tab-section">
+            <div class="page-header"><h2>ক্যাটাগরি ও ক্যাটাগরি ছবি</h2></div>
+            <div class="card" style="max-width:780px;">
+                <form id="categoryForm">
+                    <input type="hidden" id="categoryId">
+                    <div class="upload-dropzone" onclick="document.getElementById('categoryFile').click()"><input id="categoryFile" type="file" accept="image/png,image/jpeg,image/webp" style="display:none"><strong>ক্যাটাগরির ছবি বাছুন (ঐচ্ছিক)</strong><p>PNG, JPEG বা WebP · 5 MB-এর মধ্যে</p></div>
+                    <div class="preview-box" id="categoryPreviewBox" style="display:none"><img id="categoryPreview" alt="ক্যাটাগরি প্রিভিউ"></div>
+                    <div class="form-row"><div class="form-group"><label>ক্যাটাগরির নাম *</label><input id="categoryName" required maxlength="80" placeholder="যেমন: ফেসওয়াশ"></div><div class="form-group"><label>ছবি না থাকলে আইকন</label><input id="categoryIcon" maxlength="12" value="✨"></div></div>
+                    <div class="form-row"><div class="form-group"><label>দেখানোর ক্রম</label><input id="categorySort" type="number" value="0"></div><label style="display:flex;gap:8px;align-items:center;margin:0 0 16px"><input id="categoryActive" type="checkbox" checked> ওয়েবসাইটে দেখান</label></div>
+                    <button type="submit" id="categorySubmit" class="btn-primary">ক্যাটাগরি সেভ করুন</button> <button type="button" id="categoryCancel" class="btn-danger" style="display:none">এডিট বাতিল</button>
+                </form>
+            </div>
+            <div class="card"><h3>ক্যাটাগরি তালিকা</h3><div class="table-wrap"><table><thead><tr><th>ছবি</th><th>নাম</th><th>ক্রম</th><th>অবস্থা</th><th>অ্যাকশন</th></tr></thead><tbody id="categoriesTableBody"></tbody></table></div></div>
+        </div>
+
+        <!-- Trust/service cards -->
+        <div id="tabFeatures" class="tab-section">
+            <div class="page-header"><h2>হোমপেজের চারটি সেবা/বিশ্বাস কার্ড</h2></div>
+            <div class="card" style="max-width:780px"><p style="margin-bottom:14px">এখানে সর্বোচ্চ চারটি কার্ড সক্রিয় রাখুন। হোমপেজে বড় পর্দায় ২ × ২ সাজানো থাকবে।</p>
+                <form id="featureForm"><input type="hidden" id="featureId">
+                    <div class="form-row"><div class="form-group"><label>শিরোনাম *</label><input id="featureTitle" maxlength="100" required></div><div class="form-group"><label>আইকন/ইমোজি</label><input id="featureIcon" maxlength="12" value="🛡️"></div></div>
+                    <div class="form-group"><label>ছোট বিবরণ *</label><input id="featureDescription" maxlength="180" required></div>
+                    <div class="form-row"><div class="form-group"><label>দেখানোর ক্রম</label><input id="featureSort" type="number" value="0"></div><label style="display:flex;gap:8px;align-items:center;margin:0 0 16px"><input id="featureActive" type="checkbox" checked> সক্রিয়</label></div>
+                    <button id="featureSubmit" class="btn-primary" type="submit">কার্ড সেভ করুন</button> <button id="featureCancel" class="btn-danger" type="button" style="display:none">এডিট বাতিল</button>
+                </form>
+            </div>
+            <div class="card"><div class="table-wrap"><table><thead><tr><th>আইকন</th><th>শিরোনাম/বিবরণ</th><th>ক্রম</th><th>অবস্থা</th><th>অ্যাকশন</th></tr></thead><tbody id="featuresTableBody"></tbody></table></div></div>
+        </div>
+
+        <!-- Homepage posters / banners -->
+        <div id="tabBanners" class="tab-section">
+            <div class="page-header"><h2>হোমপেজ পোস্টার ও অফার</h2></div>
+            <div class="card" style="max-width:780px;">
+                <h3 style="margin-bottom:16px;">নতুন পোস্টার যোগ বা এডিট করুন</h3>
+                <form id="bannerForm">
+                    <input type="hidden" id="bannerId">
+                    <div class="upload-dropzone" onclick="document.getElementById('bannerFile').click()">
+                        <input type="file" id="bannerFile" accept="image/png,image/jpeg,image/webp" style="display:none;">
+                        <p><strong>📁 পোস্টার/ব্যানার ছবি নির্বাচন করুন</strong></p>
+                        <span style="font-size:12px;color:#7f8c8d;">PNG, JPEG বা WebP · সর্বোচ্চ 5 MB</span>
+                    </div>
+                    <div class="preview-box" id="bannerPreviewBox" style="display:none;"><img id="bannerPreview" alt="পোস্টার preview"></div>
+                    <div class="form-group"><label>শিরোনাম *</label><input id="bannerTitle" required maxlength="120" placeholder="যেমন: শীতের বিশেষ অফার"></div>
+                    <div class="form-group"><label>ছোট বিবরণ</label><input id="bannerSubtitle" maxlength="240" placeholder="যেমন: নির্বাচিত পণ্যে ছাড়"></div>
+                    <div class="form-row">
+                        <div class="form-group"><label>ব্যাজ লেখা</label><input id="bannerBadge" maxlength="80" placeholder="বিশেষ অফার"></div>
+                        <div class="form-group"><label>ছবি না থাকলে আইকন</label><input id="bannerIcon" maxlength="12" value="✨"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>বাটনের লেখা</label><input id="bannerButtonText" maxlength="40" value="এখনই দেখুন"></div>
+                        <div class="form-group"><label>দেখানোর ক্রম</label><input id="bannerSort" type="number" value="0"></div>
+                    </div>
+                    <div class="form-group"><label>বাটনের গন্তব্য (ঐচ্ছিক)</label><input id="bannerLink" maxlength="500" placeholder="./index.html#shop বা https://..."></div>
+                    <div class="form-row"><div class="form-group"><label>ব্যাকগ্রাউন্ড রং ১</label><input id="bannerColorStart" type="color" value="#e11d48"></div><div class="form-group"><label>ব্যাকগ্রাউন্ড রং ২</label><input id="bannerColorEnd" type="color" value="#fb7185"></div></div>
+                    <label style="display:flex;gap:8px;align-items:center;margin:12px 0;"><input id="bannerActive" type="checkbox" checked> ওয়েবসাইটে প্রকাশিত থাকবে</label>
+                    <button type="submit" id="bannerSubmitButton" class="btn-primary" style="width:100%;">পোস্টার সেভ করুন</button>
+                    <button type="button" id="bannerCancelEdit" class="btn-danger" style="display:none;margin-top:10px;">এডিট বাতিল করুন</button>
+                </form>
+            </div>
+            <div class="card"><h3 style="margin-bottom:16px;">পোস্টার তালিকা</h3><div class="table-wrap"><table><thead><tr><th>ছবি</th><th>শিরোনাম</th><th>ক্রম</th><th>অবস্থা</th><th>অ্যাকশন</th></tr></thead><tbody id="bannersTableBody"></tbody></table></div></div>
+        </div>
+
+        <!-- Blog management -->
+        <div id="tabBlog" class="tab-section">
+            <div class="page-header"><h2>ব্লগ পোস্ট পরিচালনা</h2></div>
+            <div class="card" style="max-width:780px;">
+                <form id="blogForm">
+                    <input type="hidden" id="blogId">
+                    <div class="form-row"><div class="form-group"><label>শিরোনাম *</label><input id="blogTitle" required maxlength="180"></div><div class="form-group"><label>ট্যাগ</label><input id="blogTag" maxlength="80" placeholder="স্কিনকেয়ার টিপস"></div></div>
+                    <div class="form-row"><div class="form-group"><label>ছোট সারাংশ</label><textarea id="blogExcerpt" maxlength="500" rows="3"></textarea></div><div class="form-group"><label>আইকন</label><input id="blogIcon" maxlength="12" value="📖"></div></div>
+                    <div class="form-group"><label>সম্পূর্ণ লেখা *</label><textarea id="blogContent" required rows="8"></textarea></div>
+                    <label style="display:flex;gap:8px;align-items:center;margin:12px 0;"><input id="blogPublished" type="checkbox" checked> ওয়েবসাইটে প্রকাশিত থাকবে</label>
+                    <button type="submit" class="btn-primary" id="blogSubmitButton">ব্লগ সেভ করুন</button>
+                    <button type="button" class="btn-danger" id="blogCancelEdit" style="display:none;margin-left:8px;">এডিট বাতিল</button>
+                </form>
+            </div>
+            <div class="card"><h3>ব্লগ তালিকা</h3><div class="table-wrap"><table><thead><tr><th>শিরোনাম</th><th>অবস্থা</th><th>অ্যাকশন</th></tr></thead><tbody id="blogsTableBody"></tbody></table></div></div>
+        </div>
+
         <!-- Settings -->
         <div id="tabSettings" class="tab-section">
             <div class="page-header"><h2>ওয়েবসাইট সেটিংস ও অ্যাডমিন সিকিউরিটি</h2></div>
-            <div class="card" style="max-width:600px;">
+            <div class="card" style="max-width:780px;">
                 <form onsubmit="handleSettingsUpdate(event)">
                     <div class="form-group">
                         <label>দোকানের নাম (Brand Name)</label>
@@ -200,6 +282,25 @@
                         <label>ফুটার সাপোর্ট নোটিশ</label>
                         <input type="text" id="cfgFooterNotice" required>
                     </div>
+                    <div class="form-group"><label>লোগোর ছবি আপলোড (নতুন ছবি দিলে URL-টি বদলাবে)</label><input id="cfgLogoFile" type="file" accept="image/png,image/jpeg,image/webp"><input style="margin-top:8px" type="url" id="cfgLogoUrl" placeholder="অথবা লোগোর HTTPS URL"></div>
+                    <div class="form-group"><label>আউটলেট ঠিকানা</label><input type="text" id="cfgOutletAddress"></div>
+                    <div class="form-row"><div class="form-group"><label>সাপোর্ট ফোন</label><input type="tel" id="cfgSupportPhone"></div><div class="form-group"><label>সাপোর্ট ইমেইল</label><input type="email" id="cfgSupportEmail"></div></div>
+                    
+                    <div class="form-row"><div class="form-group"><label>Facebook পেজের লিংক</label><input type="url" id="cfgFacebook" placeholder="https://facebook.com/yourpage"></div><div class="form-group"><label>Facebook আইকন ছবি</label><input id="cfgFacebookIconFile" type="file" accept="image/png,image/jpeg,image/webp"><input style="margin-top:8px" type="url" id="cfgFacebookIconUrl" placeholder="অথবা আইকনের HTTPS URL"></div></div>
+                    <div class="form-row"><div class="form-group"><label>Instagram পেজের লিংক</label><input type="url" id="cfgInstagram" placeholder="https://instagram.com/yourpage"></div><div class="form-group"><label>Instagram আইকন ছবি</label><input id="cfgInstagramIconFile" type="file" accept="image/png,image/jpeg,image/webp"><input style="margin-top:8px" type="url" id="cfgInstagramIconUrl" placeholder="অথবা আইকনের HTTPS URL"></div></div>
+                    <div class="form-row"><div class="form-group"><label>Messenger পেজের লিংক</label><input type="url" id="cfgMessenger" placeholder="https://m.me/yourpage"></div><div class="form-group"><label>Messenger আইকন ছবি</label><input id="cfgMessengerIconFile" type="file" accept="image/png,image/jpeg,image/webp"><input style="margin-top:8px" type="url" id="cfgMessengerIconUrl" placeholder="অথবা আইকনের HTTPS URL"></div></div>
+                    <div class="form-row"><div class="form-group"><label>WhatsApp আইকন ছবি</label><input id="cfgWhatsAppIconFile" type="file" accept="image/png,image/jpeg,image/webp"><input style="margin-top:8px" type="url" id="cfgWhatsAppIconUrl" placeholder="অথবা আইকনের HTTPS URL"></div><div class="form-group"><label>WhatsApp নম্বর (দেশের কোডসহ)</label><input type="tel" id="cfgWhatsApp" placeholder="8801XXXXXXXXX"><input style="margin-top:8px" type="url" id="cfgWhatsAppLink" placeholder="অথবা WhatsApp-এর সরাসরি HTTPS লিংক"></div></div>
+                    <div class="form-group"><label>আমাদের সম্পর্কে</label><textarea id="cfgAboutText" rows="4"></textarea></div>
+                    <h3 style="margin:18px 0 10px">ফুটার ও About পেজের শিরোনাম</h3>
+                    <div class="form-row"><div class="form-group"><label>About শিরোনাম</label><input id="cfgAboutHeading"></div><div class="form-group"><label>About আউটলেট শিরোনাম</label><input id="cfgAboutOutletHeading"></div></div>
+                    <div class="form-row"><div class="form-group"><label>About সোশ্যাল শিরোনাম</label><input id="cfgAboutSocialHeading"></div><div class="form-group"><label>Footer ক্যাটাগরি শিরোনাম</label><input id="cfgFooterCategoryHeading"></div></div>
+                    <div class="form-row"><div class="form-group"><label>Footer সহায়তা শিরোনাম</label><input id="cfgFooterHelpHeading"></div><div class="form-group"><label>Footer আউটলেট শিরোনাম</label><input id="cfgFooterOutletHeading"></div></div>
+                    <div class="form-row"><div class="form-group"><label>কপিরাইট লেখা</label><input id="cfgCopyrightText"></div><div class="form-group"><label>পেমেন্ট লেখা</label><input id="cfgPaymentText"></div></div>
+                    <h3 style="margin:18px 0 10px">Footer-এর সহায়তা/পলিসি লিংক</h3>
+                    <div class="form-row"><div class="form-group"><label>লিংক ১-এর লেখা</label><input id="cfgHelp1Label"></div><div class="form-group"><label>লিংক ১-এর ঠিকানা</label><input id="cfgHelp1Url" placeholder="#track বা https://..."></div></div>
+                    <div class="form-row"><div class="form-group"><label>লিংক ২-এর লেখা</label><input id="cfgHelp2Label"></div><div class="form-group"><label>লিংক ২-এর ঠিকানা</label><input id="cfgHelp2Url" placeholder="https://..."></div></div>
+                    <div class="form-row"><div class="form-group"><label>লিংক ৩-এর লেখা</label><input id="cfgHelp3Label"></div><div class="form-group"><label>লিংক ৩-এর ঠিকানা</label><input id="cfgHelp3Url" placeholder="https://..."></div></div>
+                    <div class="form-row"><div class="form-group"><label>লিংক ৪-এর লেখা</label><input id="cfgHelp4Label"></div><div class="form-group"><label>লিংক ৪-এর ঠিকানা</label><input id="cfgHelp4Url" placeholder="https://..."></div></div>
                     <div class="form-group">
                         <label>অ্যাডমিন পাসওয়ার্ড পরিবর্তন</label>
                         <input type="password" id="cfgNewPass" placeholder="নতুন পাসওয়ার্ড দিন (না বদলাতে চাইলে ফাঁকা রাখুন)">

@@ -3,11 +3,25 @@ import { supabase, isCurrentUserAdmin } from "./supabase-client.js";
 let products = [];
 let editingProductId = null;
 let editingImagePath = null;
+let banners = [];
+let editingBannerId = null;
+let editingBannerPath = null;
+let blogPosts = [];
+let categories = [];
+let editingCategoryId = null;
+let editingCategoryPath = null;
+let editingCategoryUrl = null;
+let trustFeatures = [];
+let settingsOriginal = {};
 
 const byId = (id) => document.getElementById(id);
 
 function showMessage(message) {
   window.alert(message);
+}
+
+function navForTab(tabId) {
+  return [...document.querySelectorAll(".nav-link")].find((link) => link.getAttribute("onclick")?.includes(tabId));
 }
 
 function showTab(tabId, element) {
@@ -18,9 +32,217 @@ function showTab(tabId, element) {
   if (tabId === "tabProducts") loadProducts();
   if (tabId === "tabOrders") loadOrders();
   if (tabId === "tabReviews") { loadReviewProductOptions(); loadReviews(); }
+  if (tabId === "tabCategories") loadCategories();
+  if (tabId === "tabFeatures") loadTrustFeatures();
+  if (tabId === "tabBanners") loadBanners();
+  if (tabId === "tabBlog") loadBlogs();
   if (tabId === "tabSettings") loadSettings();
 }
 window.showTab = showTab;
+
+async function loadBanners() {
+  const tbody = byId("bannersTableBody");
+  tbody.replaceChildren();
+  const { data, error } = await supabase.from("site_banners").select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: false });
+  if (error) { console.error("Banners load failed:", error); showMessage("পোস্টার লোড হয়নি। site_banners migration ও admin permission যাচাই করুন।"); return; }
+  banners = data || [];
+  banners.forEach((banner) => {
+    const row = document.createElement("tr");
+    const imageCell = document.createElement("td");
+    const image = document.createElement("img"); image.className = "banner-preview"; image.src = banner.image_url; image.alt = banner.title; image.loading = "lazy"; imageCell.appendChild(image);
+    const actions = document.createElement("td");
+    const edit = document.createElement("button"); edit.type = "button"; edit.className = "btn-primary"; edit.style.cssText = "padding:6px 10px;margin-right:6px"; edit.textContent = "এডিট"; edit.addEventListener("click", () => startBannerEdit(banner.id));
+    const remove = document.createElement("button"); remove.type = "button"; remove.className = "btn-danger"; remove.textContent = "ডিলিট"; remove.addEventListener("click", () => deleteBanner(banner.id));
+    actions.append(edit, remove);
+    const status = document.createElement("span"); status.className = "badge " + (banner.is_active ? "badge-done" : "badge-pending"); status.textContent = banner.is_active ? "প্রকাশিত" : "লুকানো";
+    row.append(imageCell, makeCell(banner.title), makeCell(banner.sort_order), status, actions); tbody.appendChild(row);
+  });
+}
+
+function validateBannerFile(file) {
+  if (!file) return "";
+  if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) return "শুধু PNG, JPEG বা WebP ছবি দিন।";
+  if (file.size > 5 * 1024 * 1024) return "পোস্টারের আকার 5 MB-এর মধ্যে রাখুন।";
+  return "";
+}
+
+function startBannerEdit(id) {
+  const banner = banners.find((item) => item.id === id); if (!banner) return;
+  editingBannerId = banner.id; editingBannerPath = banner.image_path || null;
+  byId("bannerId").value = String(banner.id); byId("bannerTitle").value = banner.title || "";
+  byId("bannerSubtitle").value = banner.subtitle || ""; byId("bannerButtonText").value = banner.button_text || "এখনই দেখুন";
+  byId("bannerBadge").value = banner.badge_text || ""; byId("bannerIcon").value = banner.icon || "✨";
+  byId("bannerColorStart").value = banner.background_start || "#e11d48"; byId("bannerColorEnd").value = banner.background_end || "#fb7185";
+  byId("bannerLink").value = banner.link_url || ""; byId("bannerSort").value = banner.sort_order ?? 0;
+  byId("bannerActive").checked = Boolean(banner.is_active); byId("bannerFile").value = "";
+  byId("bannerPreview").src = banner.image_url; byId("bannerPreviewBox").style.display = "flex";
+  byId("bannerSubmitButton").textContent = "পরিবর্তন সেভ করুন"; byId("bannerCancelEdit").style.display = "inline-block";
+  showTab("tabBanners", navForTab("tabBanners"));
+}
+
+function resetBannerForm() {
+  editingBannerId = null; editingBannerPath = null; byId("bannerForm").reset();
+  byId("bannerButtonText").value = "এখনই দেখুন"; byId("bannerSort").value = "0";
+  byId("bannerBadge").value = ""; byId("bannerIcon").value = "✨"; byId("bannerColorStart").value="#e11d48"; byId("bannerColorEnd").value="#fb7185";
+  byId("bannerPreview").removeAttribute("src"); byId("bannerPreviewBox").style.display = "none";
+  byId("bannerSubmitButton").textContent = "পোস্টার সেভ করুন"; byId("bannerCancelEdit").style.display = "none";
+}
+
+byId("bannerFile").addEventListener("change", (event) => {
+  const file = event.target.files[0]; const error = validateBannerFile(file);
+  if (error) { event.target.value = ""; return showMessage(error); }
+  if (file) { byId("bannerPreview").src = URL.createObjectURL(file); byId("bannerPreviewBox").style.display = "flex"; }
+});
+byId("bannerCancelEdit").addEventListener("click", resetBannerForm);
+
+byId("bannerForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const file = byId("bannerFile").files[0]; const fileError = validateBannerFile(file);
+  if (fileError) return showMessage(fileError);
+  if (!editingBannerId && !file) return showMessage("পোস্টারের ছবি নির্বাচন করুন।");
+  const rawLink = byId("bannerLink").value.trim();
+  if (rawLink && !(rawLink.startsWith("./") || rawLink.startsWith("/") || /^https:\/\//i.test(rawLink))) return showMessage("লিংকে ./, / অথবা https:// দিয়ে শুরু করুন।");
+  const payload = { title: byId("bannerTitle").value.trim(), badge_text: byId("bannerBadge").value.trim(), icon: byId("bannerIcon").value.trim() || "✨", background_start: byId("bannerColorStart").value, background_end: byId("bannerColorEnd").value, subtitle: byId("bannerSubtitle").value.trim(), button_text: byId("bannerButtonText").value.trim() || "এখনই দেখুন", link_url: rawLink || null, sort_order: Number(byId("bannerSort").value) || 0, is_active: byId("bannerActive").checked };
+  if (!payload.title) return showMessage("পোস্টারের শিরোনাম লিখুন।");
+  const button = byId("bannerSubmitButton"); button.disabled = true; let uploaded = null;
+  try {
+    if (file) {
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-").slice(-100);
+      const path = "banners/" + crypto.randomUUID() + "-" + safeName;
+      const { error } = await supabase.storage.from("site-banners").upload(path, file, { contentType: file.type, upsert: false });
+      if (error) throw error;
+      const { data } = supabase.storage.from("site-banners").getPublicUrl(path);
+      uploaded = { path, url: data.publicUrl }; payload.image_path = path; payload.image_url = data.publicUrl;
+    }
+    const result = editingBannerId
+      ? await supabase.from("site_banners").update(payload).eq("id", editingBannerId)
+      : await supabase.from("site_banners").insert(payload);
+    if (result.error) throw result.error;
+    if (uploaded && editingBannerPath) { const { error } = await supabase.storage.from("site-banners").remove([editingBannerPath]); if (error) console.warn("Old banner image cleanup failed:", error); }
+    showMessage(editingBannerId ? "পোস্টার আপডেট হয়েছে।" : "পোস্টার যোগ হয়েছে।"); resetBannerForm(); await loadBanners();
+  } catch (error) {
+    if (uploaded) await supabase.storage.from("site-banners").remove([uploaded.path]);
+    console.error("Banner save failed:", error); showMessage("পোস্টার সেভ হয়নি। Migration এবং site-banners Storage permission পরীক্ষা করুন।");
+  } finally { button.disabled = false; }
+});
+
+async function deleteBanner(id) {
+  if (!window.confirm("এই পোস্টারটি ডিলিট করবেন?")) return;
+  const banner = banners.find((item) => item.id === id);
+  const { error } = await supabase.from("site_banners").delete().eq("id", id);
+  if (error) { console.error(error); return showMessage("পোস্টার ডিলিট হয়নি।"); }
+  if (banner?.image_path) { const { error: storageError } = await supabase.storage.from("site-banners").remove([banner.image_path]); if (storageError) console.warn("Poster image cleanup failed:", storageError); }
+  await loadBanners();
+}
+
+async function loadBlogs() {
+  const tbody=byId("blogsTableBody"); tbody.replaceChildren();
+  const {data,error}=await supabase.from("blog_posts").select("*").order("created_at",{ascending:false});
+  if(error){console.error("Blogs load failed",error);return showMessage("ব্লগ লোড হয়নি। blog_posts migration চালানো হয়েছে কি না দেখুন।");}
+  blogPosts=data||[];
+  blogPosts.forEach(post=>{
+    const row=document.createElement("tr"); const title=makeCell(post.title); const status=document.createElement("td");
+    status.textContent=post.is_published?"প্রকাশিত":"লুকানো"; const actions=document.createElement("td");
+    const edit=document.createElement("button");edit.type="button";edit.className="btn-primary";edit.style.cssText="padding:6px 10px;margin-right:6px";edit.textContent="এডিট";edit.onclick=()=>startBlogEdit(post.id);
+    const remove=document.createElement("button");remove.type="button";remove.className="btn-danger";remove.textContent="ডিলিট";remove.onclick=()=>deleteBlog(post.id);
+    actions.append(edit,remove);row.append(title,status,actions);tbody.append(row);
+  });
+}
+function startBlogEdit(id){
+  const post=blogPosts.find(item=>item.id===id);if(!post)return;
+  byId("blogId").value=String(post.id);byId("blogTitle").value=post.title||"";byId("blogTag").value=post.tag||"";
+  byId("blogExcerpt").value=post.excerpt||"";byId("blogIcon").value=post.icon||"📖";byId("blogContent").value=post.content||"";
+  byId("blogPublished").checked=Boolean(post.is_published);byId("blogSubmitButton").textContent="পরিবর্তন সেভ করুন";byId("blogCancelEdit").style.display="inline-block";
+  showTab("tabBlog",navForTab("tabBlog"));
+}
+function resetBlogForm(){byId("blogForm").reset();byId("blogId").value="";byId("blogIcon").value="📖";byId("blogPublished").checked=true;byId("blogSubmitButton").textContent="ব্লগ সেভ করুন";byId("blogCancelEdit").style.display="none";}
+byId("blogCancelEdit").addEventListener("click",resetBlogForm);
+byId("blogForm").addEventListener("submit",async event=>{
+  event.preventDefault();const id=byId("blogId").value;
+  const payload={title:byId("blogTitle").value.trim(),tag:byId("blogTag").value.trim(),excerpt:byId("blogExcerpt").value.trim(),icon:byId("blogIcon").value.trim()||"📖",content:byId("blogContent").value.trim(),is_published:byId("blogPublished").checked};
+  const result=id?await supabase.from("blog_posts").update(payload).eq("id",id):await supabase.from("blog_posts").insert(payload);
+  if(result.error){console.error("Blog save failed",result.error);return showMessage("ব্লগ সেভ হয়নি। blog_posts migration ও admin permission যাচাই করুন।");}
+  resetBlogForm();await loadBlogs();showMessage("ব্লগ সেভ হয়েছে।");
+});
+async function deleteBlog(id){if(!window.confirm("এই ব্লগটি ডিলিট করবেন?"))return;const {error}=await supabase.from("blog_posts").delete().eq("id",id);if(error){console.error(error);return showMessage("ব্লগ ডিলিট হয়নি।");}await loadBlogs();}
+
+function validateSiteImage(file){
+  if(!file)return "";
+  if(!["image/png","image/jpeg","image/webp"].includes(file.type))return "শুধু PNG, JPEG বা WebP ছবি দিন।";
+  if(file.size>5*1024*1024)return "ছবির আকার 5 MB-এর মধ্যে রাখুন।";
+  return "";
+}
+async function uploadSiteAsset(file,folder){
+  const validation=validateSiteImage(file);if(validation)throw new Error(validation);
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"-").slice(-100),path=`${folder}/${crypto.randomUUID()}-${safeName}`;
+  const {error}=await supabase.storage.from("site-assets").upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;
+  const {data}=supabase.storage.from("site-assets").getPublicUrl(path);return {path,url:data.publicUrl};
+}
+
+async function loadCategories(){
+  const body=byId("categoriesTableBody");body.replaceChildren();
+  const {data,error}=await supabase.from("site_categories").select("*").order("sort_order",{ascending:true});
+  if(error){console.error(error);return showMessage("ক্যাটাগরি লোড হয়নি। নতুন SQL migration চালানো হয়েছে কি না দেখুন।");}
+  categories=data||[];
+  const options=byId("productCategoryOptions");options.replaceChildren();categories.forEach(category=>{const option=document.createElement("option");option.value=category.name;options.appendChild(option);});
+  categories.forEach(category=>{
+    const row=document.createElement("tr"),imageCell=document.createElement("td");
+    if(category.image_url){const image=document.createElement("img");image.src=category.image_url;image.alt=category.name;image.className="banner-preview";imageCell.appendChild(image);}else imageCell.textContent=category.icon||"✨";
+    const status=document.createElement("td");status.textContent=category.is_active?"প্রকাশিত":"লুকানো";
+    const actions=document.createElement("td"),edit=document.createElement("button"),remove=document.createElement("button");
+    edit.type="button";edit.className="btn-primary";edit.style.cssText="padding:6px 10px;margin-right:6px";edit.textContent="এডিট";edit.onclick=()=>startCategoryEdit(category.id);
+    remove.type="button";remove.className="btn-danger";remove.textContent="ডিলিট";remove.onclick=()=>deleteCategory(category.id);
+    actions.append(edit,remove);row.append(imageCell,makeCell(category.name),makeCell(category.sort_order),status,actions);body.append(row);
+  });
+}
+function startCategoryEdit(id){
+  const item=categories.find(category=>category.id===id);if(!item)return;
+  editingCategoryId=item.id;editingCategoryPath=item.image_path||null;editingCategoryUrl=item.image_url||null;
+  byId("categoryId").value=String(item.id);byId("categoryName").value=item.name||"";byId("categoryIcon").value=item.icon||"✨";
+  byId("categorySort").value=item.sort_order??0;byId("categoryActive").checked=Boolean(item.is_active);byId("categoryFile").value="";
+  if(item.image_url){byId("categoryPreview").src=item.image_url;byId("categoryPreviewBox").style.display="flex";}else{byId("categoryPreview").removeAttribute("src");byId("categoryPreviewBox").style.display="none";}
+  byId("categorySubmit").textContent="পরিবর্তন সেভ করুন";byId("categoryCancel").style.display="inline-block";showTab("tabCategories",navForTab("tabCategories"));
+}
+function resetCategoryForm(){editingCategoryId=null;editingCategoryPath=null;editingCategoryUrl=null;byId("categoryForm").reset();byId("categoryIcon").value="✨";byId("categorySort").value="0";byId("categoryActive").checked=true;byId("categoryPreview").removeAttribute("src");byId("categoryPreviewBox").style.display="none";byId("categorySubmit").textContent="ক্যাটাগরি সেভ করুন";byId("categoryCancel").style.display="none";}
+byId("categoryFile").addEventListener("change",event=>{const file=event.target.files[0],error=validateSiteImage(file);if(error){event.target.value="";return showMessage(error);}if(file){byId("categoryPreview").src=URL.createObjectURL(file);byId("categoryPreviewBox").style.display="flex";}});
+byId("categoryCancel").addEventListener("click",resetCategoryForm);
+byId("categoryForm").addEventListener("submit",async event=>{
+  event.preventDefault();const file=byId("categoryFile").files[0];let uploaded=null;
+  const payload={name:byId("categoryName").value.trim(),icon:byId("categoryIcon").value.trim()||"✨",sort_order:Number(byId("categorySort").value)||0,is_active:byId("categoryActive").checked};
+  if(!payload.name)return showMessage("ক্যাটাগরির নাম লিখুন।");
+  if(categories.some(item=>item.name.toLocaleLowerCase()===payload.name.toLocaleLowerCase()&&item.id!==editingCategoryId))return showMessage("এই নামের ক্যাটাগরি ইতিমধ্যে আছে।");
+  try{
+    if(file){uploaded=await uploadSiteAsset(file,"categories");payload.image_url=uploaded.url;payload.image_path=uploaded.path;}
+    else if(editingCategoryId){payload.image_url=editingCategoryUrl;payload.image_path=editingCategoryPath;}
+    const result=editingCategoryId?await supabase.from("site_categories").update(payload).eq("id",editingCategoryId):await supabase.from("site_categories").insert(payload);
+    if(result.error)throw result.error;
+    if(uploaded&&editingCategoryPath)await supabase.storage.from("site-assets").remove([editingCategoryPath]);
+    resetCategoryForm();await loadCategories();showMessage("ক্যাটাগরি সেভ হয়েছে।");
+  }catch(error){if(uploaded)await supabase.storage.from("site-assets").remove([uploaded.path]);console.error(error);showMessage(error.message||"ক্যাটাগরি সেভ হয়নি।");}
+});
+async function deleteCategory(id){if(!window.confirm("এই ক্যাটাগরি মুছবেন? পণ্যের রেকর্ড থাকবে, শুধু ক্যাটাগরি তালিকা থেকে বাদ যাবে।"))return;const item=categories.find(category=>category.id===id);const {error}=await supabase.from("site_categories").delete().eq("id",id);if(error){console.error(error);return showMessage("ক্যাটাগরি মুছতে পারেনি।");}if(item?.image_path)await supabase.storage.from("site-assets").remove([item.image_path]);await loadCategories();}
+
+async function loadTrustFeatures(){
+  const body=byId("featuresTableBody");body.replaceChildren();const {data,error}=await supabase.from("site_trust_features").select("*").order("sort_order",{ascending:true});
+  if(error){console.error(error);return showMessage("সেবা/বিশ্বাস কার্ড লোড হয়নি। নতুন SQL migration চালানো হয়েছে কি না দেখুন।");}
+  trustFeatures=data||[];trustFeatures.forEach(item=>{
+    const row=document.createElement("tr"),status=document.createElement("td"),actions=document.createElement("td");status.textContent=item.is_active?"সক্রিয়":"লুকানো";
+    const edit=document.createElement("button"),remove=document.createElement("button");edit.type="button";edit.className="btn-primary";edit.style.cssText="padding:6px 10px;margin-right:6px";edit.textContent="এডিট";edit.onclick=()=>startFeatureEdit(item.id);
+    remove.type="button";remove.className="btn-danger";remove.textContent="ডিলিট";remove.onclick=()=>deleteFeature(item.id);actions.append(edit,remove);
+    const title=document.createElement("td"),strong=document.createElement("strong"),desc=document.createElement("small");strong.textContent=item.title;desc.textContent=item.description;desc.style.display="block";title.append(strong,desc);
+    row.append(makeCell(item.icon),title,makeCell(item.sort_order),status,actions);body.append(row);
+  });
+}
+function startFeatureEdit(id){const item=trustFeatures.find(feature=>feature.id===id);if(!item)return;byId("featureId").value=String(item.id);byId("featureTitle").value=item.title||"";byId("featureDescription").value=item.description||"";byId("featureIcon").value=item.icon||"✨";byId("featureSort").value=item.sort_order??0;byId("featureActive").checked=Boolean(item.is_active);byId("featureSubmit").textContent="পরিবর্তন সেভ করুন";byId("featureCancel").style.display="inline-block";showTab("tabFeatures",navForTab("tabFeatures"));}
+function resetFeatureForm(){byId("featureForm").reset();byId("featureId").value="";byId("featureIcon").value="✨";byId("featureSort").value="0";byId("featureActive").checked=true;byId("featureSubmit").textContent="কার্ড সেভ করুন";byId("featureCancel").style.display="none";}
+byId("featureCancel").addEventListener("click",resetFeatureForm);
+byId("featureForm").addEventListener("submit",async event=>{
+  event.preventDefault();const id=byId("featureId").value,payload={title:byId("featureTitle").value.trim(),description:byId("featureDescription").value.trim(),icon:byId("featureIcon").value.trim()||"✨",sort_order:Number(byId("featureSort").value)||0,is_active:byId("featureActive").checked};
+  const activeCount=trustFeatures.filter(item=>item.is_active&&String(item.id)!==id).length;if(payload.is_active&&activeCount>=4)return showMessage("সক্রিয় কার্ড সর্বোচ্চ চারটি রাখা যাবে।");
+  const result=id?await supabase.from("site_trust_features").update(payload).eq("id",id):await supabase.from("site_trust_features").insert(payload);
+  if(result.error){console.error(result.error);return showMessage("কার্ড সেভ হয়নি।");}resetFeatureForm();await loadTrustFeatures();showMessage("কার্ড সেভ হয়েছে।");
+});
+async function deleteFeature(id){if(!window.confirm("এই কার্ডটি মুছবেন?"))return;const {error}=await supabase.from("site_trust_features").delete().eq("id",id);if(error){console.error(error);return showMessage("কার্ড মুছতে পারেনি।");}await loadTrustFeatures();}
 
 function makeCell(text) {
   const cell = document.createElement("td");
@@ -395,9 +617,31 @@ async function loadSettings() {
     console.error(error);
     return;
   }
+  settingsOriginal=data||{};
   byId("cfgBrandName").value = data?.brand_name || "";
   byId("cfgDeliveryCharge").value = data?.delivery_charge ?? 70;
   byId("cfgFooterNotice").value = data?.footer_notice || "";
+  byId("cfgLogoUrl").value=data?.logo_url||"";byId("cfgOutletAddress").value=data?.outlet_address||"";
+  byId("cfgSupportPhone").value=data?.support_phone||"";byId("cfgSupportEmail").value=data?.support_email||"";
+  byId("cfgWhatsApp").value=data?.whatsapp_number||"";byId("cfgFacebook").value=data?.facebook_url||"";
+  byId("cfgWhatsAppLink").value=data?.whatsapp_url||"";
+  byId("cfgInstagram").value=data?.instagram_url||"";byId("cfgMessenger").value=data?.messenger_url||"";
+  byId("cfgAboutText").value=data?.about_text||"";
+  byId("cfgAboutHeading").value=data?.about_heading||"আমাদের সম্পর্কে (About GLOWLIO)";
+  byId("cfgAboutOutletHeading").value=data?.about_outlet_heading||"📍 আমাদের একমাত্র আউটলেট ঠিকানা:";
+  byId("cfgAboutSocialHeading").value=data?.about_social_heading||"সোশ্যাল মিডিয়ায় আমাদের সাথে যুক্ত থাকুন:";
+  byId("cfgFooterCategoryHeading").value=data?.footer_category_heading||"ক্যাটাগরি";
+  byId("cfgFooterHelpHeading").value=data?.footer_help_heading||"সহায়তা ও পলিসি";
+  byId("cfgFooterOutletHeading").value=data?.footer_outlet_heading||"আমাদের একমাত্র আউটলেট";
+  byId("cfgCopyrightText").value=data?.footer_copyright||"© 2026 GLOWLIO. All rights reserved. ১০০% অথেনটিক স্কিনকেয়ার।";
+  byId("cfgPaymentText").value=data?.payment_text||"পেমেন্ট মেথড: bKash • Nagad • Cash on Delivery";
+  for(let i=1;i<=4;i++){
+    byId(`cfgHelp${i}Label`).value=data?.[`footer_help_${i}_label`]||["Track your order","How to place an order","Delivery Details","Returns & Refunds"][i-1];
+    byId(`cfgHelp${i}Url`).value=data?.[`footer_help_${i}_url`]||["#track","#home","#home","#home"][i-1];
+  }
+  byId("cfgFacebookIconUrl").value=data?.facebook_icon_url||"";byId("cfgInstagramIconUrl").value=data?.instagram_icon_url||"";
+  byId("cfgMessengerIconUrl").value=data?.messenger_icon_url||"";byId("cfgWhatsAppIconUrl").value=data?.whatsapp_icon_url||"";
+  ["cfgLogoFile","cfgFacebookIconFile","cfgInstagramIconFile","cfgMessengerIconFile","cfgWhatsAppIconFile"].forEach(id=>byId(id).value="");
 }
 
 async function handleSettingsUpdate(event) {
@@ -406,14 +650,44 @@ async function handleSettingsUpdate(event) {
     id: "store",
     brand_name: byId("cfgBrandName").value.trim(),
     delivery_charge: Number(byId("cfgDeliveryCharge").value),
-    footer_notice: byId("cfgFooterNotice").value.trim()
+    footer_notice: byId("cfgFooterNotice").value.trim(),
+    logo_url: byId("cfgLogoUrl").value.trim() || null,
+    outlet_address: byId("cfgOutletAddress").value.trim(),
+    support_phone: byId("cfgSupportPhone").value.trim(), support_email: byId("cfgSupportEmail").value.trim(),
+    whatsapp_number: byId("cfgWhatsApp").value.trim(), whatsapp_url:byId("cfgWhatsAppLink").value.trim(),facebook_url: byId("cfgFacebook").value.trim(),
+    instagram_url: byId("cfgInstagram").value.trim(), messenger_url: byId("cfgMessenger").value.trim(),
+    about_text: byId("cfgAboutText").value.trim(),
+    about_heading: byId("cfgAboutHeading").value.trim(),about_outlet_heading:byId("cfgAboutOutletHeading").value.trim(),
+    about_social_heading:byId("cfgAboutSocialHeading").value.trim(),footer_category_heading:byId("cfgFooterCategoryHeading").value.trim(),
+    footer_help_heading:byId("cfgFooterHelpHeading").value.trim(),footer_outlet_heading:byId("cfgFooterOutletHeading").value.trim(),
+    footer_copyright:byId("cfgCopyrightText").value.trim(),payment_text:byId("cfgPaymentText").value.trim()
   };
-  const { error } = await supabase.from("site_settings").upsert(payload, { onConflict: "id" });
-  if (error) {
-    showMessage("Website settings সেভ হয়নি।");
-    console.error(error);
-    return;
+  for(let i=1;i<=4;i++){
+    const label=byId(`cfgHelp${i}Label`).value.trim(),url=byId(`cfgHelp${i}Url`).value.trim();
+    if(url&&!/^#(track|home|about|products)$/.test(url)&&!/^https:\/\//i.test(url))return showMessage("Footer link-এর ঠিকানা #track বা https:// দিয়ে দিন।");
+    payload[`footer_help_${i}_label`]=label;payload[`footer_help_${i}_url`]=url;
   }
+  const assets=[
+    ["cfgLogoUrl","cfgLogoFile","logo_url","logo_path","logo"],
+    ["cfgFacebookIconUrl","cfgFacebookIconFile","facebook_icon_url","facebook_icon_path","social/facebook"],
+    ["cfgInstagramIconUrl","cfgInstagramIconFile","instagram_icon_url","instagram_icon_path","social/instagram"],
+    ["cfgMessengerIconUrl","cfgMessengerIconFile","messenger_icon_url","messenger_icon_path","social/messenger"],
+    ["cfgWhatsAppIconUrl","cfgWhatsAppIconFile","whatsapp_icon_url","whatsapp_icon_path","social/whatsapp"]
+  ];
+  const uploaded=[];
+  try {
+    for(const [urlId,fileId,urlColumn,pathColumn,folder] of assets){
+      const urlInput=byId(urlId).value.trim(),file=byId(fileId).files[0];
+      if(urlInput&&!/^https:\/\//i.test(urlInput))throw new Error("লোগো ও আইকনের URL https:// দিয়ে শুরু হতে হবে।");
+      payload[urlColumn]=urlInput||null;
+      payload[pathColumn]=urlInput===settingsOriginal[urlColumn]?(settingsOriginal[pathColumn]||null):null;
+      if(file){const asset=await uploadSiteAsset(file,folder);uploaded.push(asset);payload[urlColumn]=asset.url;payload[pathColumn]=asset.path;}
+    }
+    const {error}=await supabase.from("site_settings").upsert(payload,{onConflict:"id"});
+    if(error)throw error;
+    for(const [urlId,fileId,urlColumn,pathColumn] of assets){const oldPath=settingsOriginal[pathColumn];if(oldPath&&oldPath!==payload[pathColumn])await supabase.storage.from("site-assets").remove([oldPath]);}
+  }catch(error){for(const asset of uploaded)await supabase.storage.from("site-assets").remove([asset.path]);console.error(error);return showMessage(error.message||"Website settings সেভ হয়নি। site-assets permission পরীক্ষা করুন।");}
+  settingsOriginal={...settingsOriginal,...payload};
 
   const newPassword = byId("cfgNewPass").value;
   if (newPassword) {
@@ -424,7 +698,7 @@ async function handleSettingsUpdate(event) {
     }
     byId("cfgNewPass").value = "";
   }
-  showMessage("Settings সেভ হয়েছে।");
+  showMessage("Settings সেভ হয়েছে। লোগো/আইকন ও লিংকও আপডেট হয়েছে।");
 }
 window.handleSettingsUpdate = handleSettingsUpdate;
 

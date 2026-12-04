@@ -183,7 +183,7 @@ button,a{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text
 /* পেজ ১: হোম পেজ স্লাইডার ব্যানার */
 .banner-slider-box{
   position:relative;
-  height:240px;
+  height:clamp(220px, 54vw, 600px);
   border-radius:22px;
   overflow:hidden;
   box-shadow:0 8px 25px rgba(0,0,0,0.06);
@@ -191,23 +191,19 @@ button,a{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text
 .slide-item{
   position:absolute;
   inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:30px clamp(20px, 4vw, 55px);
-  color:#fff;
+  display:block;
+  padding:0;
   opacity:0;
   transition:opacity 0.8s ease-in-out;
 }
 .slide-item.active{opacity:1;z-index:2}
-.slide-1{background:linear-gradient(135deg, #0984e3 0%, #00cec9 100%)}
-.slide-2{background:linear-gradient(135deg, #d63031 0%, #e17055 100%)}
-.slide-3{background:linear-gradient(135deg, #2d3436 0%, #636e72 100%)}
+.slide-content{display:none!important}
 .slide-content h2{font-size:clamp(22px, 3.5vw, 34px);font-weight:700;line-height:1.25}
 .slide-content p{color:#f5f6fa;font-size:14.5px;margin-top:6px}
 .slide-badge{background:#fff;color:#111;font-weight:700;padding:4px 12px;border-radius:14px;font-size:12px;display:inline-block;margin-bottom:8px}
-.slide-poster{width:min(30vw,210px);height:170px;object-fit:contain;border-radius:14px}
+.slide-poster{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;border-radius:0}
 .slide-cta{display:inline-block;margin-top:10px;background:#fff;color:#0f172a;padding:8px 18px;border-radius:22px;font-weight:700}
+.banner-slider-box[hidden]{display:none}
 
 /* ওজেরিও গোল ক্যাটাগরি গ্রিড */
 .category-section-ogerio{
@@ -958,12 +954,13 @@ button,a{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text
 <div class="toast" id="toast"></div>
 
 <script>
-// আপনার আপলোড করা আসল মুন লোগো ও সোশ্যাল আইকনসমূহ
+// সোশ্যাল আইকনের নিরাপদ লোকাল fallback; অ্যাডমিনে আপলোড করা ছবি থাকলে সেটিই দেখাবে।
 const GLOWLIO_LOGO_BASE64 = "https://i.ibb.co/3k5fHkm/glowlio-logo-moon.png";
-const FB_ICON = "https://i.ibb.co/68v8L2s/facebook-icon.png";
-const INSTA_ICON = "https://i.ibb.co/4T1XbQ0/instagram-icon.png";
-const MSG_ICON = "https://i.ibb.co/F8kFfVb/messenger-icon.png";
-const WA_ICON = "https://i.ibb.co/4pZ8N7x/whatsapp-icon.png";
+const makeSocialIcon = (symbol, color) => `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="${color}"/><text x="20" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#fff">${symbol}</text></svg>`)}`;
+const FB_ICON = makeSocialIcon('f', '#1877F2');
+const INSTA_ICON = makeSocialIcon('◎', '#C13584');
+const MSG_ICON = makeSocialIcon('➤', '#0084FF');
+const WA_ICON = makeSocialIcon('☎', '#25D366');
 
 document.getElementById('mainGlowlioLogo').src = GLOWLIO_LOGO_BASE64;
 document.getElementById('footerGlowlioLogo').src = GLOWLIO_LOGO_BASE64;
@@ -1008,6 +1005,7 @@ const toEn = s => String(s==null?"":s).replace(/[০-৯]/g, d => "০১২৩�
 const taka = n => "৳ " + bn(n.toLocaleString("en-US"));
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeImageUrl = value => { try { const url=new URL(value,location.href); return ['https:','http:'].includes(url.protocol)?url.href:''; } catch { return ''; } };
+const usableImageUrl = value => { const raw=String(value || '').trim(); return raw ? safeImageUrl(raw) : ''; };
 
 /* ======================================================== */
 /* পেজ সুইচিং কন্ট্রোল (SPA Multi-Page Switcher) */
@@ -1058,27 +1056,21 @@ function startBannerRotation(){
 }
 
 function renderBannerSlides(rows){
-  const host = $('slideItems'); host.replaceChildren(); currentSlide = 0;
-  (rows || []).filter(item => item.is_active).forEach((item, index) => {
+  const host = $('slideItems'), slider = $('sliderBanner');
+  host.replaceChildren(); currentSlide = 0;
+  const posters = (rows || []).filter(item => item.is_active && usableImageUrl(item.image_url));
+  posters.forEach((item, index) => {
     const slide = document.createElement('article'); slide.className = `slide-item slide-${(index % 3) + 1}${index === 0 ? ' active' : ''}`;
-    const start = /^#[0-9a-f]{3,8}$/i.test(item.background_start || '') ? item.background_start : ['#0984e3','#d63031','#2d3436'][index % 3];
-    const end = /^#[0-9a-f]{3,8}$/i.test(item.background_end || '') ? item.background_end : ['#00cec9','#e17055','#636e72'][index % 3];
-    slide.style.background = `linear-gradient(135deg, ${start}, ${end})`;
-    const content = document.createElement('div'); content.className = 'slide-content';
-    const badge = document.createElement('span'); badge.className = 'slide-badge'; badge.textContent = item.badge_text || 'GLOWLIO OFFER';
-    const title = document.createElement('h2'); title.textContent = item.title;
-    const subtitle = document.createElement('p'); subtitle.textContent = item.subtitle || '';
-    content.append(badge, title, subtitle);
-    if(item.link_url){
-      try { const url = new URL(item.link_url, location.href); if(['https:','http:'].includes(url.protocol)){ const link = document.createElement('a'); link.className='slide-cta'; link.href=url.href; link.textContent=item.button_text || 'এখনই দেখুন'; content.appendChild(link); } } catch {}
-    }
-    slide.appendChild(content);
-    if(item.image_url){
-      try { const imgUrl = new URL(item.image_url); if(imgUrl.protocol === 'https:'){ const img=document.createElement('img'); img.className='slide-poster'; img.src=imgUrl.href; img.alt=item.title; slide.appendChild(img); } else { const icon=document.createElement('div'); icon.style.fontSize='60px'; icon.textContent=item.icon || '✨'; slide.appendChild(icon); } } catch { const icon=document.createElement('div'); icon.style.fontSize='60px'; icon.textContent=item.icon || '✨'; slide.appendChild(icon); }
-    } else { const icon = document.createElement('div'); icon.style.fontSize='60px'; icon.textContent = item.icon || '✨'; slide.appendChild(icon); }
+    const img = document.createElement('img');
+    img.className = 'slide-poster';
+    img.src = usableImageUrl(item.image_url);
+    img.alt = item.title || 'GLOWLIO পোস্টার';
+    img.loading = index === 0 ? 'eager' : 'lazy';
+    slide.appendChild(img);
     host.appendChild(slide);
   });
-  if(!host.children.length){ const empty=document.createElement('div'); empty.className='slide-item active slide-1'; empty.innerHTML='<div class="slide-content"><span class="slide-badge">GLOWLIO</span><h2>অ্যাডমিন প্যানেল থেকে পোস্টার যোগ করুন</h2><p>আপনার অফার এখানে দেখাবে।</p></div><div style="font-size:60px">🧴</div>'; host.appendChild(empty); }
+  slider.hidden = posters.length === 0;
+  if (!posters.length) { if (bannerTimer) clearInterval(bannerTimer); return; }
   startBannerRotation();
 }
 
@@ -1566,7 +1558,8 @@ function applySiteSettings(settings){
   if(siteSettings.support_phone||siteSettings.support_email){$('aboutContact').textContent=`📞 হেল্পলাইন: ${siteSettings.support_phone||'—'} | ✉ ইমেইল: ${siteSettings.support_email||'—'}`;}
   if(siteSettings.support_phone)$('footerPhone').textContent='📞 হেল্পলাইন: '+siteSettings.support_phone;
   if(siteSettings.support_email) $('footerEmail').textContent='✉ ইমেইল: '+siteSettings.support_email;
-  [['fbIconImg',siteSettings.facebook_icon_url],['fbFooterImg',siteSettings.facebook_icon_url],['instaIconImg',siteSettings.instagram_icon_url],['instaFooterImg',siteSettings.instagram_icon_url],['msgIconImg',siteSettings.messenger_icon_url],['msgFooterImg',siteSettings.messenger_icon_url],['waIconImg',siteSettings.whatsapp_icon_url],['waFooterImg',siteSettings.whatsapp_icon_url]].forEach(([id,url])=>{if(url&&/^https:\/\//i.test(url))$(id).src=url;});
+  const socialImages=[['fbIconImg',siteSettings.facebook_icon_url,FB_ICON],['fbFooterImg',siteSettings.facebook_icon_url,FB_ICON],['instaIconImg',siteSettings.instagram_icon_url,INSTA_ICON],['instaFooterImg',siteSettings.instagram_icon_url,INSTA_ICON],['msgIconImg',siteSettings.messenger_icon_url,MSG_ICON],['msgFooterImg',siteSettings.messenger_icon_url,MSG_ICON],['waIconImg',siteSettings.whatsapp_icon_url,WA_ICON],['waFooterImg',siteSettings.whatsapp_icon_url,WA_ICON]];
+  socialImages.forEach(([id,url,fallback])=>{const image=$(id);if(!image)return;image.onerror=()=>{image.onerror=null;image.src=fallback;};image.src=usableImageUrl(url)||fallback;});
   const setLink=(id,value,fallback)=>{const el=$(id);if(!el)return;const raw=value||fallback;try{const u=new URL(raw);el.href=['https:','http:'].includes(u.protocol)?u.href:'#';}catch{el.href='#';}};
   [['fbAboutLink',siteSettings.facebook_url,'https://facebook.com'],['fbFooterLink',siteSettings.facebook_url,'https://facebook.com'],['instaAboutLink',siteSettings.instagram_url,'https://instagram.com'],['instaFooterLink',siteSettings.instagram_url,'https://instagram.com'],['msgAboutLink',siteSettings.messenger_url,'https://m.me/yourpage'],['msgFooterLink',siteSettings.messenger_url,'https://m.me/yourpage']].forEach(([id,value,fallback])=>setLink(id,value,fallback));
   const wa=(siteSettings.whatsapp_number||siteSettings.support_phone||'8801580600964').replace(/\D/g,'');

@@ -128,6 +128,8 @@ button,a{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text
   border-radius:24px;
   font-size:14px;
   font-weight:600;
+  white-space:nowrap;
+  flex:0 0 auto;
 }
 .drop{
   position:absolute;
@@ -578,6 +580,10 @@ button,a{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text
   .footer-grid{grid-template-columns:1fr 1fr;gap:24px}
 }
 @media(max-width:560px){
+  .search-bar-ogerio{gap:6px;padding:4px 6px 4px 12px}
+  .search-bar-ogerio input{min-width:0;width:0;font-size:13px}
+  .search-cam-icon{font-size:16px;flex:0 0 auto}
+  .search-submit-btn{padding:8px 12px;font-size:12px;line-height:1.2}
   .product-grid{grid-template-columns:1fr 1fr;gap:12px}
   .pi{height:140px}
   .card-dual-actions{flex-direction:column;gap:6px}
@@ -622,7 +628,7 @@ button,a{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text
     <!-- ন্যাভবার পিলস: ক্লিক করলেই অন্য পেজে নিয়ে যায় -->
     <nav class="nav-pill-row">
       <button class="on" id="navHome" onclick="navigatePage('home')">হোম</button>
-      <button id="navProducts" onclick="navigatePage('home');scrollToProducts();">প্রোডাক্টস</button>
+      <button id="navProducts" onclick="navigatePage('products')">প্রোডাক্টস</button>
       <button id="navBlog" onclick="navigatePage('blog')">ব্লগ ও স্কিন টিপস</button>
       <button id="navTrack" onclick="navigatePage('track')">ট্র্যাক অর্ডার</button>
       <button id="navAbout" onclick="navigatePage('about')">আমাদের সম্পর্কে</button>
@@ -755,6 +761,18 @@ button,a{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text
     </div>
   </div>
 
+  <div class="page-view" id="view-blog-detail">
+    <div class="white-card blog-page-box">
+      <button class="back-btn" type="button" onclick="navigatePage('blog')">❮ সব ব্লগে ফিরে যান</button>
+      <article style="max-width:850px;margin:20px auto;line-height:1.9;white-space:pre-wrap">
+        <span class="blog-tag" id="blogDetailTag">GLOWLIO</span>
+        <h1 id="blogDetailTitle" style="margin:12px 0;font-size:28px"></h1>
+        <p id="blogDetailExcerpt" style="color:var(--text-muted);margin-bottom:20px"></p>
+        <div id="blogDetailBody"></div>
+      </article>
+    </div>
+  </div>
+
   <!-- ======================================================== -->
   <!-- পেজ ৪: আমাদের সম্পর্কে, কান্দিরপাড় আউটলেট ও সোশ্যাল মিডিয়া -->
   <!-- ======================================================== -->
@@ -767,10 +785,9 @@ button,a{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text
 
       <div style="background:#f8fafc;border:1px solid var(--border-color);border-radius:16px;padding:20px;margin-top:10px;">
         <h3 id="aboutOutletHeading" style="font-size:17px;font-weight:700;color:var(--text-main);margin-bottom:8px;">📍 আমাদের একমাত্র আউটলেট ঠিকানা:</h3>
-        <p id="outletAddress" style="font-size:15px;font-weight:600;color:#0f172a;line-height:1.6;">
-          দোকান নং ২০৪ (২য় তলা), সাত্তার খান কমপ্লেক্স মার্কেট,<br>
-          কান্দিরপাড়, কুমিল্লা সদর, কুমিল্লা।
-        </p>
+        <p id="outletName" style="font-size:15px;font-weight:700;color:#0f172a;line-height:1.6;">GLOWLIO-এর একমাত্র আউটলেট</p>
+        <p id="outletLocation" style="font-size:14px;font-weight:600;color:#334155;line-height:1.6;">📍 কান্দিরপাড়, কুমিল্লা</p>
+        <p id="outletAddress" style="font-size:14px;color:#475569;line-height:1.6;">দোকান নং ২০৪ (২য় তলা), সাত্তার খান কমপ্লেক্স মার্কেট, কান্দিরপাড়, কুমিল্লা সদর।</p>
         <div id="aboutContact" style="margin-top:10px;color:var(--text-muted);font-size:14px;">
           📞 হেল্পলাইন: <strong>01580600964</strong> | ✉ ইমেইল: <strong>glowliobd@gmail.com</strong>
         </div>
@@ -839,7 +856,7 @@ button,a{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text
 
         <div class="footer-col">
           <h4 id="footerOutletHeading">আমাদের একমাত্র আউটলেট</h4>
-          <p id="footerOutletAddress"><strong>📍 কান্দিরপাড়, কুমিল্লা</strong><br>দোকান নং ২০৪ (২য় তলা), সাত্তার খান কমপ্লেক্স মার্কেট, কান্দিরপাড়, কুমিল্লা সদর।</p>
+          <p id="footerOutletAddress"><strong id="footerOutletName">GLOWLIO-এর একমাত্র আউটলেট</strong><br><span id="footerOutletLocation">📍 কান্দিরপাড়, কুমিল্লা</span><br><span id="footerOutletFullAddress">দোকান নং ২০৪ (২য় তলা), সাত্তার খান কমপ্লেক্স মার্কেট, কান্দিরপাড়, কুমিল্লা সদর।</span></p>
           
           <div class="social-buttons-box" style="margin-top:12px;">
             <a id="fbFooterLink" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="soc-icon-btn" title="Facebook"><img id="fbFooterImg" alt="FB"></a>
@@ -1010,14 +1027,48 @@ const usableImageUrl = value => { const raw=String(value || '').trim(); return r
 /* ======================================================== */
 /* পেজ সুইচিং কন্ট্রোল (SPA Multi-Page Switcher) */
 /* ======================================================== */
-function navigatePage(viewName){
+function routeSlug(value){
+  return String(value||'').trim().toLocaleLowerCase().normalize('NFKC')
+    .replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'') || 'item';
+}
+function productRoute(product){
+  return product ? `/products/${routeSlug(product.name)}-${encodeURIComponent(product.id)}/` : '/';
+}
+function blogRoute(post){
+  return post ? `/blog/${routeSlug(post.title)}-${encodeURIComponent(post.id)}/` : '/blog/';
+}
+function categoryRoute(name){
+  return name && name!=='সব' ? `/category/${routeSlug(name)}/` : '/products/';
+}
+function navigatePage(viewName, options={}){
+  const {fromHistory=false, route=''}=options;
+  if(!fromHistory){
+    let nextPath=route;
+    if(!nextPath){
+      if(viewName==='home') nextPath='/';
+      else if(viewName==='products') nextPath='/products/';
+      else if(viewName==='blog') nextPath='/blog/';
+      else if(viewName==='about') nextPath='/about/';
+      else if(viewName==='track') nextPath='/track-order/';
+      else if(viewName==='order-page') nextPath=productRoute(products[curIndex]);
+      else if(viewName==='blog-detail') nextPath=blogRoute(currentBlogPost);
+    }
+    if(nextPath && location.pathname!==nextPath) history.pushState({glowlioRoute:true},'',nextPath);
+  }
   document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
   document.querySelectorAll('.nav-pill-row button').forEach(el => el.classList.remove('on'));
 
   if(viewName === 'home'){
+    currentCatFilter='সব';
     $('view-home').classList.add('active');
     $('navHome').classList.add('on');
     renderHomeGrid();
+  } else if(viewName === 'products'){
+    if(!fromHistory && !route) currentCatFilter='সব';
+    $('view-home').classList.add('active');
+    $('navProducts').classList.add('on');
+    renderHomeGrid();
+    scrollToProducts();
   } else if(viewName === 'order-page'){
     // সম্পূর্ণ আলাদা ডেডিকেটেড “অর্ডার পেজ” ওপেন হবে
     $('view-order-page').classList.add('active');
@@ -1026,6 +1077,9 @@ function navigatePage(viewName){
     $('view-blog').classList.add('active');
     $('navBlog').classList.add('on');
     renderBlogGrid();
+  } else if(viewName === 'blog-detail'){
+    $('view-blog-detail').classList.add('active');
+    $('navBlog').classList.add('on');
   } else if(viewName === 'about'){
     $('view-about').classList.add('active');
     $('navAbout').classList.add('on');
@@ -1034,7 +1088,34 @@ function navigatePage(viewName){
     $('navTrack').classList.add('on');
   }
   window.scrollTo({top: 0, behavior: 'smooth'});
+  if(viewName==='products') scrollToProducts();
 }
+
+function resolveRouteFromLocation(){
+  let path;
+  try { path=decodeURIComponent(location.pathname).replace(/\/+$/,'')||'/'; }
+  catch { path=location.pathname.replace(/\/+$/,'')||'/'; }
+  if(path==='/') return navigatePage('home',{fromHistory:true});
+  if(path==='/products') return navigatePage('products',{fromHistory:true});
+  if(path==='/blog') return navigatePage('blog',{fromHistory:true});
+  if(path==='/about') return navigatePage('about',{fromHistory:true});
+  if(path==='/track-order') return navigatePage('track',{fromHistory:true});
+  if(path.startsWith('/category/')){
+    const category=categoriesList.find(item=>routeSlug(item.name)===path.split('/')[2]);
+    if(category){currentCatFilter=category.name;return navigatePage('products',{fromHistory:true});}
+  }
+  if(path.startsWith('/products/')){
+    const product=products.find(item=>path.endsWith(`-${item.id}`));
+    if(product){curIndex=products.indexOf(product);return navigatePage('order-page',{fromHistory:true});}
+  }
+  if(path.startsWith('/blog/')){
+    const post=blogPosts.find(item=>path.endsWith(`-${item.id}`));
+    if(post){currentBlogPost=post;renderBlogDetail(post);return navigatePage('blog-detail',{fromHistory:true});}
+  }
+  history.replaceState({glowlioRoute:true},'','/');
+  navigatePage('home',{fromHistory:true});
+}
+window.addEventListener('popstate',resolveRouteFromLocation);
 
 function scrollToProducts(){
   setTimeout(() => {
@@ -1096,8 +1177,8 @@ function renderFooterCategories(){
   const host=$('footerCategoryList');host.replaceChildren();
   categoriesList.forEach(category=>{
     const item=document.createElement('li'),link=document.createElement('a');
-    link.href='#productsGridSec';link.textContent=category.name;
-    link.onclick=event=>{event.preventDefault();navigatePage('home');filterByCat(category.name);};
+    link.href=categoryRoute(category.name);link.textContent=category.name;
+    link.onclick=event=>{event.preventDefault();filterByCat(category.name);};
     item.appendChild(link);host.appendChild(item);
   });
 }
@@ -1109,7 +1190,7 @@ function renderFooterHelpLinks(settings){
     const label=settings?.[`footer_help_${i}_label`]||fallbackLabels[i-1],target=settings?.[`footer_help_${i}_url`]||fallbackTargets[i-1];if(!label||!target)continue;
     const item=document.createElement('li'),link=document.createElement('a');link.textContent=label;
     if(target==='#track'||target==='#home'||target==='#about'||target==='#products'){
-      link.href=target;link.onclick=event=>{event.preventDefault();if(target==='#track')navigatePage('track');else{navigatePage('home');if(target==='#products')scrollToProducts();}if(target==='#about')navigatePage('about');};
+      link.href=target;link.onclick=event=>{event.preventDefault();if(target==='#track')navigatePage('track');else if(target==='#about')navigatePage('about');else if(target==='#products')navigatePage('products');else navigatePage('home');};
     }else{try{const url=new URL(target);if(url.protocol==='https:'){link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';}else continue;}catch{continue;}}
     item.appendChild(link);host.appendChild(item);
   }
@@ -1145,8 +1226,13 @@ function toggleWishlist(id){
   toast(wishlistIds.includes(key)?'পছন্দের তালিকায় যোগ হয়েছে ♥':'পছন্দের তালিকা থেকে সরানো হয়েছে');
 }
 
-function filterByCat(catName){
+function filterByCat(catName, fromHistory=false){
   currentCatFilter = catName;
+  if(!fromHistory){
+    const path=categoryRoute(catName);
+    if(location.pathname!==path)history.pushState({glowlioRoute:true},'',path);
+  }
+  navigatePage('products',{fromHistory:true});
   $('currentCatLabel').innerText = catName === 'সব' ? 'সব ক্যাটাগরি' : catName;
   renderHomeGrid();
   scrollToProducts();
@@ -1319,8 +1405,11 @@ function renderBlogGrid(){
 
 function openBlog(id){
   currentBlogPost=blogPosts.find(post=>String(post.id)===String(id)); if(!currentBlogPost) return;
-  $('blogModalTitle').textContent=currentBlogPost.title; $('blogModalBody').textContent=currentBlogPost.content || currentBlogPost.excerpt || '';
-  $('blogModal').classList.add('on');
+  $('blogDetailTag').textContent=currentBlogPost.tag||'GLOWLIO';
+  $('blogDetailTitle').textContent=currentBlogPost.title||'';
+  $('blogDetailExcerpt').textContent=currentBlogPost.excerpt||'';
+  $('blogDetailBody').textContent=currentBlogPost.content||currentBlogPost.excerpt||'';
+  navigatePage('blog-detail');
 }
 function closeBlogModal(){ $('blogModal').classList.remove('on'); }
 
@@ -1553,7 +1642,12 @@ function applySiteSettings(settings){
     $('mainGlowlioLogo').src=logoUrl; $('footerGlowlioLogo').src=logoUrl;
   }
   const about=siteSettings.about_text; if(about) $('aboutText').textContent=about;
+  if(siteSettings.outlet_name) $('outletName').textContent=siteSettings.outlet_name;
+  if(siteSettings.outlet_location) $('outletLocation').textContent='📍 '+siteSettings.outlet_location;
   if(siteSettings.outlet_address) $('outletAddress').textContent=siteSettings.outlet_address;
+  if(siteSettings.outlet_name) $('footerOutletName').textContent=siteSettings.outlet_name;
+  if(siteSettings.outlet_location) $('footerOutletLocation').textContent='📍 '+siteSettings.outlet_location;
+  if(siteSettings.outlet_address) $('footerOutletFullAddress').textContent=siteSettings.outlet_address;
   $('footerNotice').textContent=siteSettings.footer_notice||'আপনার ত্বকের যত্নে নির্ভরযোগ্য সঙ্গী।';
   if(siteSettings.support_phone||siteSettings.support_email){$('aboutContact').textContent=`📞 হেল্পলাইন: ${siteSettings.support_phone||'—'} | ✉ ইমেইল: ${siteSettings.support_email||'—'}`;}
   if(siteSettings.support_phone)$('footerPhone').textContent='📞 হেল্পলাইন: '+siteSettings.support_phone;
@@ -1596,7 +1690,7 @@ async function loadData(){
   renderCategoryCircles();renderFooterCategories();renderHomeGrid();updateCartBadge();
   const featureResult=result(5);if(featureResult.error)console.error('Trust cards load failed',featureResult.error);trustFeatures=featureResult.data||[];renderTrustFeatures(trustFeatures);
 }
-loadData().catch(error=>{console.error('Storefront initialization failed',error);$('homeProductGrid').textContent='ওয়েবসাইটের তথ্য লোড হয়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।';renderCategoryCircles();renderFooterCategories();renderTrustFeatures([]);renderBannerSlides([]);});
+loadData().then(resolveRouteFromLocation).catch(error=>{console.error('Storefront initialization failed',error);$('homeProductGrid').textContent='ওয়েবসাইটের তথ্য লোড হয়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।';renderCategoryCircles();renderFooterCategories();renderTrustFeatures([]);renderBannerSlides([]);resolveRouteFromLocation();});
 </script>
 </body>
 </html>

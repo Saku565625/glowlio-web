@@ -621,7 +621,7 @@ async function loadSettings() {
   byId("cfgBrandName").value = data?.brand_name || "";
   byId("cfgDeliveryCharge").value = data?.delivery_charge ?? 70;
   byId("cfgFooterNotice").value = data?.footer_notice || "";
-  byId("cfgLogoUrl").value=data?.logo_url||"";byId("cfgOutletAddress").value=data?.outlet_address||"";
+  byId("cfgLogoUrl").value=data?.logo_url||"";byId("cfgOutletName").value=data?.outlet_name||"";byId("cfgOutletLocation").value=data?.outlet_location||"";byId("cfgOutletAddress").value=data?.outlet_address||"";
   byId("cfgSupportPhone").value=data?.support_phone||"";byId("cfgSupportEmail").value=data?.support_email||"";
   byId("cfgWhatsApp").value=data?.whatsapp_number||"";byId("cfgFacebook").value=data?.facebook_url||"";
   byId("cfgWhatsAppLink").value=data?.whatsapp_url||"";
@@ -652,6 +652,8 @@ async function handleSettingsUpdate(event) {
     delivery_charge: Number(byId("cfgDeliveryCharge").value),
     footer_notice: byId("cfgFooterNotice").value.trim(),
     logo_url: byId("cfgLogoUrl").value.trim() || null,
+    outlet_name: byId("cfgOutletName").value.trim(),
+    outlet_location: byId("cfgOutletLocation").value.trim(),
     outlet_address: byId("cfgOutletAddress").value.trim(),
     support_phone: byId("cfgSupportPhone").value.trim(), support_email: byId("cfgSupportEmail").value.trim(),
     whatsapp_number: byId("cfgWhatsApp").value.trim(), whatsapp_url:byId("cfgWhatsAppLink").value.trim(),facebook_url: byId("cfgFacebook").value.trim(),
